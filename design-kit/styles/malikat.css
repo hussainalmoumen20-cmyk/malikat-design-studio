@@ -1,0 +1,16 @@
+@font-face{font-family:"Malikat Display";src:url(../fonts/OpenSans-ExtraBold.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:"Malikat Arabic";src:url(../fonts/NotoSansArabic-Bold.ttf);font-weight:700;font-display:swap}
+.mk{--ink:#160c32;--gold:#ffce50;color:#fffaf1;background-color:#17103b;font:16px/1.5 system-ui,sans-serif}
+.mk-action{box-sizing:border-box;border:0;background:transparent var(--normal,url(../assets/buttons/action-gold-normal.svg)) center/100% 100% no-repeat;color:white;font:800 1.25rem/1.45 "Malikat Display","Malikat Arabic",sans-serif;text-shadow:0 2px #211132;paint-order:stroke fill;-webkit-text-stroke:3px #211132;min-height:54px;width:min(100%,320px);padding:12px 14% 16px;cursor:pointer}
+.mk-action:focus-visible{background-image:var(--focus,url(../assets/buttons/action-gold-focus.svg));outline:3px solid #a3ffff;outline-offset:3px;border-radius:20px}
+.mk-action:active{background-image:var(--pressed,url(../assets/buttons/action-gold-pressed.svg));padding-block:16px 12px}
+.mk-action:disabled{background-image:var(--disabled,url(../assets/buttons/action-gold-disabled.svg));cursor:default}
+.mk-card{border:solid transparent;border-width:21px 23px 25px;border-image:url(../assets/panels/card-night.svg) 42 46 50 fill / 21px 23px 25px stretch}
+.mk-board{direction:ltr;display:grid;grid-template-columns:repeat(var(--n,5),1fr);aspect-ratio:1;isolation:isolate}
+.mk-cell{background-size:100% 100%;position:relative;border:0;padding:0;min-width:0;touch-action:manipulation}
+.mk-cell:focus-visible{outline:3px solid white;outline-offset:-5px;z-index:2}
+.mk-flash{pointer-events:none;animation:mk-fx .6s steps(12) 1 both;background-size:1200% 100%;background-image:url(../atlas/spark.png)}
+@keyframes mk-fx{from{background-position:0 0}to{background-position:109.090909% 0}}
+@media(prefers-reduced-motion:reduce){.mk-flash{display:none}}
+.mk[data-calm=true] .mk-flash{display:none}
+

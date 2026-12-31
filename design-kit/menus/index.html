@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title>
+<style>
+@font-face{font-family:'Open Sans';font-weight:800;src:url(../fonts/OpenSans-ExtraBold.ttf)}
+@font-face{font-family:'Noto Sans Arabic';font-weight:700;src:url(../fonts/NotoSansArabic-Bold.ttf)}
+body{margin:0;background:#171032;color:white;font:16px system-ui}nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px}button{font:inherit;min-height:48px;min-width:48px;border:none;border-radius:12px;padding:6px 16px;background:#403574;color:white}button[aria-pressed=true]{background:#ffda71;color:#201038}main>svg{display:block;margin:auto}button,[data-id]{cursor:pointer}g[data-id]{user-select:none}g[data-id]:hover{filter:brightness(1.05)}g[data-id]:active{transform:translateY(2px)}g[data-id]:focus-visible{outline:3px solid #10deff;outline-offset:1px}
+</style><nav></nav><main></main>
+<script src="messages.js"></script><script src="../home/ui/frames.js"></script><script src="menus.js"></script>
+<script>
+const ctx=document.createElement('canvas').getContext('2d')
+const measure=(s,z,font,w)=>{ctx.font=w+' '+z+'px "'+font+'"';return ctx.measureText(s).width}
+let state={page:'modes',lang:'en',theme:'dark',level:1,sudden:false}
+const nav=document.querySelector('nav'),main=document.querySelector('main')
+function show(focus){
+ const t=menuLocales[state.lang]
+ document.title=t[state.page]
+ document.documentElement.lang=state.lang
+ nav.dir=main.dir=t.dir
+ nav.replaceChildren()
+ for(let [field,keys] of [['lang',['en','ar']],['theme',['dark','light']],['page',['modes','difficulty','help']]])for(let k of keys){
+   const b=document.createElement('button')
+   b.textContent=menuLocales[k]?.lang||t[k]
+   b.lang=menuLocales[k]?k:state.lang
+   b.setAttribute('aria-pressed',state[field]===k)
+   b.onclick=()=>{state[field]=k;show();nav.children[Array.from(['en','ar','dark','light','modes','difficulty','help']).indexOf(k)].focus()}
+   nav.append(b)
+ }
+ main.innerHTML=menu({...state,measure,width:document.documentElement.clientWidth,height:Math.max(800,innerHeight-nav.offsetHeight),density:devicePixelRatio>2?3:2})
+ if(focus)main.querySelector('[data-id="'+focus+'"]')?.focus({preventScroll:true})
+}
+function go(el){
+ if(!el)return
+ const id=el.dataset.id
+ if(id==='back'&&state.page==='modes'){location.href='../home/index.html';return}
+ if(id==='classic'||id==='nav2')state.page='difficulty'
+ else if(id==='help')state.page='help'
+ else if(['back','got','nav1'].includes(id))state.page='modes'
+ else if(id.startsWith('level'))state.level=Number(id.slice(5))
+ else if(id==='sudden')state.sudden=!state.sudden
+ else {main.dispatchEvent(new CustomEvent('menu-action',{bubbles:true,detail:{...state,id}}));return}
+ if(!id.startsWith("level")&&id!=="sudden")window.scrollTo(0,0)
+ show(id==='sudden'||id.startsWith('level')?id:'back')
+}
+main.onclick=e=>go(e.target.closest('[data-id]'))
+main.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();go(e.target.closest('[data-id]'))}}
+Promise.all([document.fonts.load('700 16px "Noto Sans Arabic"'),document.fonts.load('800 16px "Open Sans"')]).then(()=>show())
+addEventListener('resize',()=>show())
+</script></html>

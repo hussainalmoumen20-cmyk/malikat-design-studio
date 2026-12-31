@@ -1,0 +1,289 @@
+[
+  {
+    "name": "01 Home",
+    "file": "reference/01-Home.webp",
+    "scene": "backgrounds/terrace",
+    "feature": "royals/queen-idle",
+    "layout": "hub"
+  },
+  {
+    "name": "02 Game Modes",
+    "file": "reference/02-Game-Modes.webp",
+    "scene": "backgrounds/courtyard",
+    "feature": "core/puzzle",
+    "layout": "select"
+  },
+  {
+    "name": "03 Crown Path",
+    "file": "reference/03-Crown-Path.webp",
+    "scene": "backgrounds/ascent",
+    "feature": "treasure/silver",
+    "layout": "path"
+  },
+  {
+    "name": "04 Main Menu",
+    "file": "reference/04-Main-Menu.webp",
+    "scene": "backgrounds/terrace",
+    "feature": "core/crown",
+    "layout": "hub"
+  },
+  {
+    "name": "05 Difficulty",
+    "file": "reference/05-Difficulty.webp",
+    "scene": "backgrounds/dunes",
+    "feature": "tools/star",
+    "layout": "select"
+  },
+  {
+    "name": "06 Puzzle Library",
+    "file": "reference/06-Puzzle-Library.webp",
+    "scene": "backgrounds/library",
+    "feature": "core/book",
+    "layout": "list"
+  },
+  {
+    "name": "07 How to Play",
+    "file": "reference/07-How-to-Play.webp",
+    "scene": "backgrounds/library",
+    "feature": "core/book",
+    "layout": "tutorial"
+  },
+  {
+    "name": "08 Lessons",
+    "file": "reference/08-Lessons.webp",
+    "scene": "backgrounds/library",
+    "feature": "tools/scroll",
+    "layout": "list"
+  },
+  {
+    "name": "09 Guided Lesson",
+    "file": "reference/09-Guided-Lesson.webp",
+    "scene": "backgrounds/library",
+    "feature": "royals/queen-think",
+    "layout": "board"
+  },
+  {
+    "name": "10 Classic",
+    "file": "reference/10-Classic.webp",
+    "scene": "backgrounds/terrace",
+    "feature": "core/queen",
+    "layout": "board"
+  },
+  {
+    "name": "11 Daily Puzzle",
+    "file": "reference/11-Daily-Puzzle.webp",
+    "scene": "backgrounds/courtyard",
+    "feature": "core/calendar",
+    "layout": "board"
+  },
+  {
+    "name": "13 Account",
+    "file": "reference/13-Account.webp",
+    "scene": "backgrounds/throne",
+    "feature": "core/palace",
+    "layout": "form"
+  },
+  {
+    "name": "14 Profile",
+    "file": "reference/14-Profile.webp",
+    "scene": "backgrounds/throne",
+    "feature": "cast/cat",
+    "layout": "profile"
+  },
+  {
+    "name": "15 Settings",
+    "file": "reference/15-Settings.webp",
+    "scene": "backgrounds/library",
+    "feature": "core/settings",
+    "layout": "preferences"
+  },
+  {
+    "name": "16 My Kingdom",
+    "file": "reference/16-My-Kingdom.webp",
+    "scene": "backgrounds/island",
+    "feature": "town/palace",
+    "layout": "map"
+  },
+  {
+    "name": "17 Visit Kingdom",
+    "file": "reference/17-Visit-Kingdom.webp",
+    "scene": "backgrounds/island",
+    "feature": "town/gate",
+    "layout": "map"
+  },
+  {
+    "name": "18 Rivals",
+    "file": "reference/18-Rivals.webp",
+    "scene": "backgrounds/port",
+    "feature": "cast/captain",
+    "layout": "list"
+  },
+  {
+    "name": "19 Friends",
+    "file": "reference/19-Friends.webp",
+    "scene": "backgrounds/courtyard",
+    "feature": "core/friends",
+    "layout": "list"
+  },
+  {
+    "name": "20 Rankings",
+    "file": "reference/20-Rankings.webp",
+    "scene": "backgrounds/podium",
+    "feature": "core/trophy",
+    "layout": "list"
+  },
+  {
+    "name": "21 Statistics",
+    "file": "reference/21-Statistics.webp",
+    "scene": "backgrounds/library",
+    "feature": "tools/stats",
+    "layout": "stats"
+  },
+  {
+    "name": "22 Puzzle Solved",
+    "file": "reference/22-Puzzle-Solved.webp",
+    "scene": "backgrounds/podium",
+    "feature": "royals/queen-win",
+    "layout": "result"
+  },
+  {
+    "name": "23 Out of Hearts",
+    "file": "reference/23-Out-of-Hearts.webp",
+    "scene": "backgrounds/chamber",
+    "feature": "tools/broken-heart",
+    "layout": "dialog"
+  },
+  {
+    "name": "24 Restart",
+    "file": "reference/24-Restart.webp",
+    "scene": "backgrounds/terrace",
+    "feature": "tools/hourglass",
+    "layout": "dialog"
+  },
+  {
+    "name": "25 Duel Setup",
+    "file": "reference/25-Duel-Setup.webp",
+    "scene": "backgrounds/arena",
+    "feature": "core/swords",
+    "layout": "form"
+  },
+  {
+    "name": "26 Party Setup",
+    "file": "reference/26-Party-Setup.webp",
+    "scene": "backgrounds/festival",
+    "feature": "core/lantern",
+    "layout": "form"
+  },
+  {
+    "name": "27 Traitor Setup",
+    "file": "reference/27-Traitor-Setup.webp",
+    "scene": "backgrounds/chamber",
+    "feature": "core/mask",
+    "layout": "form"
+  },
+  {
+    "name": "28 Duel Lobby",
+    "file": "reference/28-Duel-Lobby.webp",
+    "scene": "backgrounds/arena",
+    "feature": "core/swords",
+    "layout": "lobby"
+  },
+  {
+    "name": "29 Live Duel",
+    "file": "reference/29-Live-Duel.webp",
+    "scene": "backgrounds/arena",
+    "feature": "tools/watch",
+    "layout": "board"
+  },
+  {
+    "name": "30 Rival Race",
+    "file": "reference/30-Rival-Race.webp",
+    "scene": "backgrounds/arena",
+    "feature": "tools/streak",
+    "layout": "board"
+  },
+  {
+    "name": "31 Party Lobby",
+    "file": "reference/31-Party-Lobby.webp",
+    "scene": "backgrounds/festival",
+    "feature": "core/friends",
+    "layout": "lobby"
+  },
+  {
+    "name": "32 Party Game",
+    "file": "reference/32-Party-Game.webp",
+    "scene": "backgrounds/festival",
+    "feature": "core/puzzle",
+    "layout": "board"
+  },
+  {
+    "name": "33 Party Results",
+    "file": "reference/33-Party-Results.webp",
+    "scene": "backgrounds/podium",
+    "feature": "treasure/chest-open",
+    "layout": "result"
+  },
+  {
+    "name": "34 Traitor Lobby",
+    "file": "reference/34-Traitor-Lobby.webp",
+    "scene": "backgrounds/chamber",
+    "feature": "core/mask",
+    "layout": "lobby"
+  },
+  {
+    "name": "35 Traitor Role",
+    "file": "reference/35-Traitor-Role.webp",
+    "scene": "backgrounds/chamber",
+    "feature": "cast/spy",
+    "layout": "private"
+  },
+  {
+    "name": "36 Team Role",
+    "file": "reference/36-Team-Role.webp",
+    "scene": "backgrounds/chamber",
+    "feature": "tools/shield",
+    "layout": "private"
+  },
+  {
+    "name": "37 Traitor Board",
+    "file": "reference/37-Traitor-Board.webp",
+    "scene": "backgrounds/chamber",
+    "feature": "core/queen",
+    "layout": "board"
+  },
+  {
+    "name": "38 Last Touch",
+    "file": "reference/38-Last-Touch.webp",
+    "scene": "backgrounds/chamber",
+    "feature": "tools/inspect",
+    "layout": "inspect"
+  },
+  {
+    "name": "39 Vote",
+    "file": "reference/39-Vote.webp",
+    "scene": "backgrounds/chamber",
+    "feature": "core/friends",
+    "layout": "vote"
+  },
+  {
+    "name": "40 Duel Won",
+    "file": "reference/40-Duel-Won.webp",
+    "scene": "backgrounds/podium",
+    "feature": "royals/cat-win",
+    "layout": "result"
+  },
+  {
+    "name": "41 Team Wins",
+    "file": "reference/41-Team-Wins.webp",
+    "scene": "backgrounds/podium",
+    "feature": "royals/queen-win",
+    "layout": "result"
+  },
+  {
+    "name": "42 Traitor Wins",
+    "file": "reference/42-Traitor-Wins.webp",
+    "scene": "backgrounds/chamber",
+    "feature": "cast/spy",
+    "layout": "result"
+  }
+]

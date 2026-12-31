@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title>
+<style>
+@font-face{font-family:'Open Sans';font-weight:800;src:url(../fonts/OpenSans-ExtraBold.ttf)}
+@font-face{font-family:'Noto Sans Arabic';font-weight:700;src:url(../fonts/NotoSansArabic-Bold.ttf)}
+body{margin:0;background:#171032;color:white;font:16px system-ui}nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px}button{font:inherit;min-height:48px;min-width:48px;border:none;border-radius:12px;padding:6px 16px;background:#403574;color:white}button[aria-pressed=true]{background:#ffda71;color:#201038}main>svg{display:block;margin:auto}button,[data-id]{cursor:pointer}g[data-id]{user-select:none}g[data-id]:hover{filter:brightness(1.05)}g[data-id]:active{transform:translateY(2px)}g[data-id]:focus-visible{outline:3px solid #10deff;outline-offset:1px}
+[data-id^="cell"]{touch-action:none} </style><nav></nav><main></main>
+<script src="messages.js"></script><script src="../home/ui/frames.js"></script><script src="boards.js"></script><script src="puzzles.js"></script>
+<script>
+const ctx=document.createElement('canvas').getContext('2d')
+const measure=(s,z,font,w)=>{ctx.font=w+' '+z+'px "'+font+'"';return ctx.measureText(s).width}
+</script><script src="preview.js"></script></html>

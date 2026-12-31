@@ -1,0 +1,338 @@
+{
+  "buttons/action-gold-normal": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-gold-pressed": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-gold-disabled": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-gold-focus": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "panels/card-gold": [
+    42,
+    46,
+    50,
+    46
+  ],
+  "panels/tag-gold": [
+    34,
+    46,
+    39,
+    46
+  ],
+  "panels/track-gold": [
+    20,
+    33,
+    23,
+    33
+  ],
+  "banners/gold": [
+    18,
+    72,
+    26,
+    72
+  ],
+  "buttons/action-jade-normal": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-jade-pressed": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-jade-disabled": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-jade-focus": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "panels/card-jade": [
+    42,
+    46,
+    50,
+    46
+  ],
+  "panels/tag-jade": [
+    34,
+    46,
+    39,
+    46
+  ],
+  "panels/track-jade": [
+    20,
+    33,
+    23,
+    33
+  ],
+  "banners/jade": [
+    18,
+    72,
+    26,
+    72
+  ],
+  "buttons/action-blue-normal": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-blue-pressed": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-blue-disabled": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-blue-focus": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "panels/card-blue": [
+    42,
+    46,
+    50,
+    46
+  ],
+  "panels/tag-blue": [
+    34,
+    46,
+    39,
+    46
+  ],
+  "panels/track-blue": [
+    20,
+    33,
+    23,
+    33
+  ],
+  "banners/blue": [
+    18,
+    72,
+    26,
+    72
+  ],
+  "buttons/action-violet-normal": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-violet-pressed": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-violet-disabled": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-violet-focus": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "panels/card-violet": [
+    42,
+    46,
+    50,
+    46
+  ],
+  "panels/tag-violet": [
+    34,
+    46,
+    39,
+    46
+  ],
+  "panels/track-violet": [
+    20,
+    33,
+    23,
+    33
+  ],
+  "banners/violet": [
+    18,
+    72,
+    26,
+    72
+  ],
+  "buttons/action-green-normal": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-green-pressed": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-green-disabled": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-green-focus": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "panels/card-green": [
+    42,
+    46,
+    50,
+    46
+  ],
+  "panels/tag-green": [
+    34,
+    46,
+    39,
+    46
+  ],
+  "panels/track-green": [
+    20,
+    33,
+    23,
+    33
+  ],
+  "banners/green": [
+    18,
+    72,
+    26,
+    72
+  ],
+  "buttons/action-ruby-normal": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-ruby-pressed": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-ruby-disabled": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-ruby-focus": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "panels/card-ruby": [
+    42,
+    46,
+    50,
+    46
+  ],
+  "panels/tag-ruby": [
+    34,
+    46,
+    39,
+    46
+  ],
+  "panels/track-ruby": [
+    20,
+    33,
+    23,
+    33
+  ],
+  "banners/ruby": [
+    18,
+    72,
+    26,
+    72
+  ],
+  "buttons/action-night-normal": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-night-pressed": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-night-disabled": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "buttons/action-night-focus": [
+    42,
+    64,
+    50,
+    64
+  ],
+  "panels/card-night": [
+    42,
+    46,
+    50,
+    46
+  ],
+  "panels/tag-night": [
+    34,
+    46,
+    39,
+    46
+  ],
+  "panels/track-night": [
+    20,
+    33,
+    23,
+    33
+  ],
+  "banners/night": [
+    18,
+    72,
+    26,
+    72
+  ]
+}

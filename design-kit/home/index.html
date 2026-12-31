@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01</title>
+<style>
+@font-face{font-family:"Open Sans";font-weight:800;src:url(../fonts/OpenSans-ExtraBold.ttf)}
+@font-face{font-family:"Noto Sans Arabic";font-weight:700;src:url(../fonts/NotoSansArabic-Bold.ttf)}
+body{margin:0;background:#16102e;color:white;font:16px system-ui}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px}
+button{font:inherit;padding:0 16px;border-radius:10px;border:none;min-height:48px;min-width:48px;background:#3a305e;color:white;cursor:pointer}
+button[aria-pressed=true]{color:#26133d;background:#ffdb70}
+main>svg{display:block;margin:auto}
+[data-id]{cursor:pointer}
+[data-id]:focus-visible{outline:3px solid white;filter:drop-shadow(0 0 2px #13122a)}
+[data-id][aria-disabled=true]{cursor:default}
+.timer{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.player-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+[dir=rtl] .directional{transform:scaleX(-1)}
+</style>
+<nav></nav><main></main>
+<script src="messages.js"></script><script src="ui/frames.js"></script><script src="home.js"></script>
+<script>
+let lang='en',theme='dark'
+const ctx=document.createElement('canvas').getContext('2d'),target=document.querySelector('main')
+function measure(s,size,f,w){ctx.font=w+' '+size+'px "'+f+'"';return ctx.measureText(s).width}
+function show(){
+ const t=messages[lang],nav=document.querySelector('nav')
+ document.documentElement.lang=lang
+ document.title=t.logo
+ nav.replaceChildren()
+ for(let key of [...Object.keys(messages),'dark','light']){
+   const b=document.createElement('button')
+   b.textContent=messages[key]?.language||t[key]
+   b.lang=messages[key]?key:lang
+   b.setAttribute('aria-pressed',key===lang||key===theme)
+   b.onclick=()=>{if(messages[key])lang=key;else theme=key;show();nav.children[[...Object.keys(messages),'dark','light'].indexOf(key)].focus()}
+   nav.append(b)
+ }
+ target.dir=t.dir
+ const options={lang,theme,width:document.documentElement.clientWidth,height:innerHeight,measure,density:devicePixelRatio>2?3:2}
+ target.innerHTML=home(options)
+ for(const el of target.querySelectorAll('[data-id]')){
+   const id=el.dataset.id,reset=el.innerHTML
+   function state(value){
+     if(!value){el.innerHTML=reset;return}
+     const div=document.createElement('div')
+     div.innerHTML=home({...options,states:{[id]:value}})
+     el.innerHTML=div.querySelector('[data-id="'+id+'"]').innerHTML
+   }
+   el.onpointerenter=()=>state('hover')
+   el.onpointerleave=el.onpointercancel=el.onblur=()=>state()
+   el.onfocus=()=>state('focus')
+   el.onpointerdown=()=>state('pressed')
+   el.onpointerup=()=>state()
+   el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();state('pressed')}}
+   el.onkeyup=()=>state('focus')
+ }
+}
+Promise.all([document.fonts.load('700 16px "Noto Sans Arabic"'),document.fonts.load('800 16px "Open Sans"')]).then(show)
+addEventListener('resize',show)
+</script></html>

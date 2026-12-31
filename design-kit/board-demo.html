@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Malikat • Region layers</title><link rel="stylesheet" href="styles/malikat.css"><style>
+body.mk{margin:0;background:linear-gradient(#11083255,#110832ab),url(assets/backgrounds/library.webp) center/cover fixed;display:grid;min-height:100svh;place-items:center}main{width:min(96vw,490px);box-sizing:border-box}h1{margin:0;font-family:"Malikat Display",sans-serif}select,label,a{color:white}select{font:inherit;background:#241953;padding:10px;border-radius:8px}div.mk-board{margin:16px 0}button.mk-cell{cursor:pointer}a{display:block;text-align:center;padding:10px}
+</style><body class="mk"><main class="mk-card"><h1>Board layers</h1><p>Tap a tile to cycle through blank, cross and queen. This demo only shows the artwork.</p>
+<select aria-label="Palette" id="palette"><option>classic</option><option>calm</option><option>contrast</option></select> <label><input type="checkbox" id="patterns"> Patterns</label>
+<div class="mk-board" id="board"></div><a href="index.html">Return to library</a></main><script>
+const region=['00111','00211','03222','03342','33444'],marks=Array(25).fill(0),palette=document.getElementById('palette'),pattern=document.getElementById('patterns'),board=document.getElementById('board')
+marks[1]=2;marks[2]=1;marks[12]=2
+function draw(){
+pattern.disabled=palette.value==='contrast'
+for(let i=0;i<25;i++){
+let x=i%5,y=Math.floor(i/5),r=region[y][x],n=Number(r)+1,mask=0
+;[[0,-1],[1,0],[0,1],[-1,0]].forEach(([u,v],k)=>{if(region[y+v]?.[x+u]!==r)mask+=1<<k})
+let b=board.children[i],mark=['','exclude','queen'][marks[i]]
+b.setAttribute('aria-label',`Row ${y+1}, column ${x+1}, region ${n}, ${mark||'blank'}`)
+b.style.backgroundImage=[mark&&'board/'+mark,mask&&'edges/'+mask,(pattern.checked||pattern.disabled)&&'patterns/region-'+n,'tiles/'+palette.value+'-'+n].filter(Boolean).map(p=>'url(assets/'+p+'.svg)').join(',')
+}}
+for(let i=0;i<25;i++){let b=document.createElement('button');b.className='mk-cell';b.onclick=()=>{marks[i]=(marks[i]+1)%3;draw()};board.append(b)}
+palette.onchange=pattern.onchange=draw;draw()
+</script></body></html>

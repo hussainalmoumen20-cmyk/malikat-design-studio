@@ -1,0 +1,2522 @@
+[
+  {
+    "id": "backgrounds/arena",
+    "path": "assets/backgrounds/arena.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/ascent",
+    "path": "assets/backgrounds/ascent.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/chamber",
+    "path": "assets/backgrounds/chamber.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/courtyard",
+    "path": "assets/backgrounds/courtyard.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/dunes",
+    "path": "assets/backgrounds/dunes.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/festival",
+    "path": "assets/backgrounds/festival.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/island",
+    "path": "assets/backgrounds/island.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/library",
+    "path": "assets/backgrounds/library.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/podium",
+    "path": "assets/backgrounds/podium.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/port",
+    "path": "assets/backgrounds/port.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/terrace",
+    "path": "assets/backgrounds/terrace.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "backgrounds/throne",
+    "path": "assets/backgrounds/throne.webp",
+    "width": 506,
+    "height": 1024
+  },
+  {
+    "id": "banners/blue",
+    "path": "assets/banners/blue.svg",
+    "width": 480,
+    "height": 108,
+    "slice": [
+      18,
+      72,
+      26,
+      72
+    ]
+  },
+  {
+    "id": "banners/gold",
+    "path": "assets/banners/gold.svg",
+    "width": 480,
+    "height": 108,
+    "slice": [
+      18,
+      72,
+      26,
+      72
+    ]
+  },
+  {
+    "id": "banners/green",
+    "path": "assets/banners/green.svg",
+    "width": 480,
+    "height": 108,
+    "slice": [
+      18,
+      72,
+      26,
+      72
+    ]
+  },
+  {
+    "id": "banners/jade",
+    "path": "assets/banners/jade.svg",
+    "width": 480,
+    "height": 108,
+    "slice": [
+      18,
+      72,
+      26,
+      72
+    ]
+  },
+  {
+    "id": "banners/night",
+    "path": "assets/banners/night.svg",
+    "width": 480,
+    "height": 108,
+    "slice": [
+      18,
+      72,
+      26,
+      72
+    ]
+  },
+  {
+    "id": "banners/ruby",
+    "path": "assets/banners/ruby.svg",
+    "width": 480,
+    "height": 108,
+    "slice": [
+      18,
+      72,
+      26,
+      72
+    ]
+  },
+  {
+    "id": "banners/violet",
+    "path": "assets/banners/violet.svg",
+    "width": 480,
+    "height": 108,
+    "slice": [
+      18,
+      72,
+      26,
+      72
+    ]
+  },
+  {
+    "id": "board/error",
+    "path": "assets/board/error.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "board/exclude",
+    "path": "assets/board/exclude.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "board/focus",
+    "path": "assets/board/focus.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "board/hint",
+    "path": "assets/board/hint.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "board/queen",
+    "path": "assets/board/queen.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "board/selected",
+    "path": "assets/board/selected.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "board/success",
+    "path": "assets/board/success.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "brand/wordmark",
+    "path": "assets/brand/wordmark.svg",
+    "width": 720,
+    "height": 180
+  },
+  {
+    "id": "buttons/action-blue-disabled",
+    "path": "assets/buttons/action-blue-disabled.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-blue-focus",
+    "path": "assets/buttons/action-blue-focus.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-blue-normal",
+    "path": "assets/buttons/action-blue-normal.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-blue-pressed",
+    "path": "assets/buttons/action-blue-pressed.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-gold-disabled",
+    "path": "assets/buttons/action-gold-disabled.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-gold-focus",
+    "path": "assets/buttons/action-gold-focus.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-gold-normal",
+    "path": "assets/buttons/action-gold-normal.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-gold-pressed",
+    "path": "assets/buttons/action-gold-pressed.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-green-disabled",
+    "path": "assets/buttons/action-green-disabled.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-green-focus",
+    "path": "assets/buttons/action-green-focus.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-green-normal",
+    "path": "assets/buttons/action-green-normal.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-green-pressed",
+    "path": "assets/buttons/action-green-pressed.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-jade-disabled",
+    "path": "assets/buttons/action-jade-disabled.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-jade-focus",
+    "path": "assets/buttons/action-jade-focus.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-jade-normal",
+    "path": "assets/buttons/action-jade-normal.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-jade-pressed",
+    "path": "assets/buttons/action-jade-pressed.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-night-disabled",
+    "path": "assets/buttons/action-night-disabled.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-night-focus",
+    "path": "assets/buttons/action-night-focus.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-night-normal",
+    "path": "assets/buttons/action-night-normal.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-night-pressed",
+    "path": "assets/buttons/action-night-pressed.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-ruby-disabled",
+    "path": "assets/buttons/action-ruby-disabled.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-ruby-focus",
+    "path": "assets/buttons/action-ruby-focus.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-ruby-normal",
+    "path": "assets/buttons/action-ruby-normal.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-ruby-pressed",
+    "path": "assets/buttons/action-ruby-pressed.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-violet-disabled",
+    "path": "assets/buttons/action-violet-disabled.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-violet-focus",
+    "path": "assets/buttons/action-violet-focus.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-violet-normal",
+    "path": "assets/buttons/action-violet-normal.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/action-violet-pressed",
+    "path": "assets/buttons/action-violet-pressed.svg",
+    "width": 480,
+    "height": 124,
+    "slice": [
+      42,
+      64,
+      50,
+      64
+    ]
+  },
+  {
+    "id": "buttons/circle-blue-disabled",
+    "path": "assets/buttons/circle-blue-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-blue-focus",
+    "path": "assets/buttons/circle-blue-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-blue-normal",
+    "path": "assets/buttons/circle-blue-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-blue-pressed",
+    "path": "assets/buttons/circle-blue-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-gold-disabled",
+    "path": "assets/buttons/circle-gold-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-gold-focus",
+    "path": "assets/buttons/circle-gold-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-gold-normal",
+    "path": "assets/buttons/circle-gold-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-gold-pressed",
+    "path": "assets/buttons/circle-gold-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-green-disabled",
+    "path": "assets/buttons/circle-green-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-green-focus",
+    "path": "assets/buttons/circle-green-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-green-normal",
+    "path": "assets/buttons/circle-green-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-green-pressed",
+    "path": "assets/buttons/circle-green-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-jade-disabled",
+    "path": "assets/buttons/circle-jade-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-jade-focus",
+    "path": "assets/buttons/circle-jade-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-jade-normal",
+    "path": "assets/buttons/circle-jade-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-jade-pressed",
+    "path": "assets/buttons/circle-jade-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-night-disabled",
+    "path": "assets/buttons/circle-night-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-night-focus",
+    "path": "assets/buttons/circle-night-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-night-normal",
+    "path": "assets/buttons/circle-night-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-night-pressed",
+    "path": "assets/buttons/circle-night-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-ruby-disabled",
+    "path": "assets/buttons/circle-ruby-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-ruby-focus",
+    "path": "assets/buttons/circle-ruby-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-ruby-normal",
+    "path": "assets/buttons/circle-ruby-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-ruby-pressed",
+    "path": "assets/buttons/circle-ruby-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-violet-disabled",
+    "path": "assets/buttons/circle-violet-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-violet-focus",
+    "path": "assets/buttons/circle-violet-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-violet-normal",
+    "path": "assets/buttons/circle-violet-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/circle-violet-pressed",
+    "path": "assets/buttons/circle-violet-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-blue-disabled",
+    "path": "assets/buttons/square-blue-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-blue-focus",
+    "path": "assets/buttons/square-blue-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-blue-normal",
+    "path": "assets/buttons/square-blue-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-blue-pressed",
+    "path": "assets/buttons/square-blue-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-gold-disabled",
+    "path": "assets/buttons/square-gold-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-gold-focus",
+    "path": "assets/buttons/square-gold-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-gold-normal",
+    "path": "assets/buttons/square-gold-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-gold-pressed",
+    "path": "assets/buttons/square-gold-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-green-disabled",
+    "path": "assets/buttons/square-green-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-green-focus",
+    "path": "assets/buttons/square-green-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-green-normal",
+    "path": "assets/buttons/square-green-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-green-pressed",
+    "path": "assets/buttons/square-green-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-jade-disabled",
+    "path": "assets/buttons/square-jade-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-jade-focus",
+    "path": "assets/buttons/square-jade-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-jade-normal",
+    "path": "assets/buttons/square-jade-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-jade-pressed",
+    "path": "assets/buttons/square-jade-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-night-disabled",
+    "path": "assets/buttons/square-night-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-night-focus",
+    "path": "assets/buttons/square-night-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-night-normal",
+    "path": "assets/buttons/square-night-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-night-pressed",
+    "path": "assets/buttons/square-night-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-ruby-disabled",
+    "path": "assets/buttons/square-ruby-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-ruby-focus",
+    "path": "assets/buttons/square-ruby-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-ruby-normal",
+    "path": "assets/buttons/square-ruby-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-ruby-pressed",
+    "path": "assets/buttons/square-ruby-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-violet-disabled",
+    "path": "assets/buttons/square-violet-disabled.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-violet-focus",
+    "path": "assets/buttons/square-violet-focus.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-violet-normal",
+    "path": "assets/buttons/square-violet-normal.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "buttons/square-violet-pressed",
+    "path": "assets/buttons/square-violet-pressed.svg",
+    "width": 132,
+    "height": 144
+  },
+  {
+    "id": "cast/camel",
+    "path": "assets/cast/camel.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/captain",
+    "path": "assets/cast/captain.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/cat",
+    "path": "assets/cast/cat.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/falcon",
+    "path": "assets/cast/falcon.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/fox",
+    "path": "assets/cast/fox.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/horse",
+    "path": "assets/cast/horse.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/knight",
+    "path": "assets/cast/knight.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/mystic",
+    "path": "assets/cast/mystic.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/owl",
+    "path": "assets/cast/owl.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/pearl",
+    "path": "assets/cast/pearl.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/pilot",
+    "path": "assets/cast/pilot.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/prince",
+    "path": "assets/cast/prince.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/queen",
+    "path": "assets/cast/queen.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/rabbit",
+    "path": "assets/cast/rabbit.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/scholar",
+    "path": "assets/cast/scholar.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "cast/spy",
+    "path": "assets/cast/spy.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "controls/checkbox-disabled",
+    "path": "assets/controls/checkbox-disabled.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "controls/checkbox-off",
+    "path": "assets/controls/checkbox-off.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "controls/checkbox-on",
+    "path": "assets/controls/checkbox-on.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "controls/radio-disabled",
+    "path": "assets/controls/radio-disabled.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "controls/radio-off",
+    "path": "assets/controls/radio-off.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "controls/radio-on",
+    "path": "assets/controls/radio-on.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "controls/toggle-disabled",
+    "path": "assets/controls/toggle-disabled.svg",
+    "width": 112,
+    "height": 64
+  },
+  {
+    "id": "controls/toggle-off",
+    "path": "assets/controls/toggle-off.svg",
+    "width": 112,
+    "height": 64
+  },
+  {
+    "id": "controls/toggle-on",
+    "path": "assets/controls/toggle-on.svg",
+    "width": 112,
+    "height": 64
+  },
+  {
+    "id": "core/book",
+    "path": "assets/core/book.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/calendar",
+    "path": "assets/core/calendar.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/chest",
+    "path": "assets/core/chest.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/crown",
+    "path": "assets/core/crown.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/friends",
+    "path": "assets/core/friends.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/gem",
+    "path": "assets/core/gem.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/heart",
+    "path": "assets/core/heart.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/lantern",
+    "path": "assets/core/lantern.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/mask",
+    "path": "assets/core/mask.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/medal",
+    "path": "assets/core/medal.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/palace",
+    "path": "assets/core/palace.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/puzzle",
+    "path": "assets/core/puzzle.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/queen",
+    "path": "assets/core/queen.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/settings",
+    "path": "assets/core/settings.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/swords",
+    "path": "assets/core/swords.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "core/trophy",
+    "path": "assets/core/trophy.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "edges/1",
+    "path": "assets/edges/1.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/10",
+    "path": "assets/edges/10.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/11",
+    "path": "assets/edges/11.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/12",
+    "path": "assets/edges/12.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/13",
+    "path": "assets/edges/13.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/14",
+    "path": "assets/edges/14.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/15",
+    "path": "assets/edges/15.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/2",
+    "path": "assets/edges/2.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/3",
+    "path": "assets/edges/3.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/4",
+    "path": "assets/edges/4.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/5",
+    "path": "assets/edges/5.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/6",
+    "path": "assets/edges/6.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/7",
+    "path": "assets/edges/7.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/8",
+    "path": "assets/edges/8.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "edges/9",
+    "path": "assets/edges/9.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "effects/confetti-00",
+    "path": "assets/effects/confetti-00.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-01",
+    "path": "assets/effects/confetti-01.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-02",
+    "path": "assets/effects/confetti-02.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-03",
+    "path": "assets/effects/confetti-03.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-04",
+    "path": "assets/effects/confetti-04.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-05",
+    "path": "assets/effects/confetti-05.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-06",
+    "path": "assets/effects/confetti-06.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-07",
+    "path": "assets/effects/confetti-07.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-08",
+    "path": "assets/effects/confetti-08.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-09",
+    "path": "assets/effects/confetti-09.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-10",
+    "path": "assets/effects/confetti-10.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/confetti-11",
+    "path": "assets/effects/confetti-11.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-00",
+    "path": "assets/effects/pulse-00.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-01",
+    "path": "assets/effects/pulse-01.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-02",
+    "path": "assets/effects/pulse-02.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-03",
+    "path": "assets/effects/pulse-03.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-04",
+    "path": "assets/effects/pulse-04.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-05",
+    "path": "assets/effects/pulse-05.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-06",
+    "path": "assets/effects/pulse-06.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-07",
+    "path": "assets/effects/pulse-07.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-08",
+    "path": "assets/effects/pulse-08.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-09",
+    "path": "assets/effects/pulse-09.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-10",
+    "path": "assets/effects/pulse-10.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/pulse-11",
+    "path": "assets/effects/pulse-11.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-00",
+    "path": "assets/effects/spark-00.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-01",
+    "path": "assets/effects/spark-01.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-02",
+    "path": "assets/effects/spark-02.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-03",
+    "path": "assets/effects/spark-03.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-04",
+    "path": "assets/effects/spark-04.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-05",
+    "path": "assets/effects/spark-05.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-06",
+    "path": "assets/effects/spark-06.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-07",
+    "path": "assets/effects/spark-07.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-08",
+    "path": "assets/effects/spark-08.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-09",
+    "path": "assets/effects/spark-09.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-10",
+    "path": "assets/effects/spark-10.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "effects/spark-11",
+    "path": "assets/effects/spark-11.svg",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "id": "frames/blue",
+    "path": "assets/frames/blue.svg",
+    "width": 180,
+    "height": 180
+  },
+  {
+    "id": "frames/gold",
+    "path": "assets/frames/gold.svg",
+    "width": 180,
+    "height": 180
+  },
+  {
+    "id": "frames/green",
+    "path": "assets/frames/green.svg",
+    "width": 180,
+    "height": 180
+  },
+  {
+    "id": "frames/jade",
+    "path": "assets/frames/jade.svg",
+    "width": 180,
+    "height": 180
+  },
+  {
+    "id": "frames/night",
+    "path": "assets/frames/night.svg",
+    "width": 180,
+    "height": 180
+  },
+  {
+    "id": "frames/ruby",
+    "path": "assets/frames/ruby.svg",
+    "width": 180,
+    "height": 180
+  },
+  {
+    "id": "frames/violet",
+    "path": "assets/frames/violet.svg",
+    "width": 180,
+    "height": 180
+  },
+  {
+    "id": "glyphs/back",
+    "path": "assets/glyphs/back.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/chat",
+    "path": "assets/glyphs/chat.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/check",
+    "path": "assets/glyphs/check.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/clock",
+    "path": "assets/glyphs/clock.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/close",
+    "path": "assets/glyphs/close.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/copy",
+    "path": "assets/glyphs/copy.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/down",
+    "path": "assets/glyphs/down.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/edit",
+    "path": "assets/glyphs/edit.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/eye",
+    "path": "assets/glyphs/eye.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/flag",
+    "path": "assets/glyphs/flag.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/globe",
+    "path": "assets/glyphs/globe.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/grid",
+    "path": "assets/glyphs/grid.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/heart",
+    "path": "assets/glyphs/heart.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/help",
+    "path": "assets/glyphs/help.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/home",
+    "path": "assets/glyphs/home.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/info",
+    "path": "assets/glyphs/info.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/list",
+    "path": "assets/glyphs/list.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/lock",
+    "path": "assets/glyphs/lock.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/logout",
+    "path": "assets/glyphs/logout.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/mail",
+    "path": "assets/glyphs/mail.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/menu",
+    "path": "assets/glyphs/menu.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/minus",
+    "path": "assets/glyphs/minus.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/music",
+    "path": "assets/glyphs/music.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/mute",
+    "path": "assets/glyphs/mute.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/next",
+    "path": "assets/glyphs/next.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/pause",
+    "path": "assets/glyphs/pause.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/person",
+    "path": "assets/glyphs/person.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/play",
+    "path": "assets/glyphs/play.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/plus",
+    "path": "assets/glyphs/plus.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/redo",
+    "path": "assets/glyphs/redo.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/retry",
+    "path": "assets/glyphs/retry.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/search",
+    "path": "assets/glyphs/search.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/share",
+    "path": "assets/glyphs/share.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/sound",
+    "path": "assets/glyphs/sound.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/undo",
+    "path": "assets/glyphs/undo.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "glyphs/up",
+    "path": "assets/glyphs/up.svg",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "id": "navigation/blue",
+    "path": "assets/navigation/blue.svg",
+    "width": 168,
+    "height": 150
+  },
+  {
+    "id": "navigation/gold",
+    "path": "assets/navigation/gold.svg",
+    "width": 168,
+    "height": 150
+  },
+  {
+    "id": "navigation/green",
+    "path": "assets/navigation/green.svg",
+    "width": 168,
+    "height": 150
+  },
+  {
+    "id": "navigation/jade",
+    "path": "assets/navigation/jade.svg",
+    "width": 168,
+    "height": 150
+  },
+  {
+    "id": "navigation/night",
+    "path": "assets/navigation/night.svg",
+    "width": 168,
+    "height": 150
+  },
+  {
+    "id": "navigation/ruby",
+    "path": "assets/navigation/ruby.svg",
+    "width": 168,
+    "height": 150
+  },
+  {
+    "id": "navigation/violet",
+    "path": "assets/navigation/violet.svg",
+    "width": 168,
+    "height": 150
+  },
+  {
+    "id": "panels/card-blue",
+    "path": "assets/panels/card-blue.svg",
+    "width": 550,
+    "height": 260,
+    "slice": [
+      42,
+      46,
+      50,
+      46
+    ]
+  },
+  {
+    "id": "panels/card-gold",
+    "path": "assets/panels/card-gold.svg",
+    "width": 550,
+    "height": 260,
+    "slice": [
+      42,
+      46,
+      50,
+      46
+    ]
+  },
+  {
+    "id": "panels/card-green",
+    "path": "assets/panels/card-green.svg",
+    "width": 550,
+    "height": 260,
+    "slice": [
+      42,
+      46,
+      50,
+      46
+    ]
+  },
+  {
+    "id": "panels/card-jade",
+    "path": "assets/panels/card-jade.svg",
+    "width": 550,
+    "height": 260,
+    "slice": [
+      42,
+      46,
+      50,
+      46
+    ]
+  },
+  {
+    "id": "panels/card-night",
+    "path": "assets/panels/card-night.svg",
+    "width": 550,
+    "height": 260,
+    "slice": [
+      42,
+      46,
+      50,
+      46
+    ]
+  },
+  {
+    "id": "panels/card-ruby",
+    "path": "assets/panels/card-ruby.svg",
+    "width": 550,
+    "height": 260,
+    "slice": [
+      42,
+      46,
+      50,
+      46
+    ]
+  },
+  {
+    "id": "panels/card-violet",
+    "path": "assets/panels/card-violet.svg",
+    "width": 550,
+    "height": 260,
+    "slice": [
+      42,
+      46,
+      50,
+      46
+    ]
+  },
+  {
+    "id": "panels/tag-blue",
+    "path": "assets/panels/tag-blue.svg",
+    "width": 300,
+    "height": 84,
+    "slice": [
+      34,
+      46,
+      39,
+      46
+    ]
+  },
+  {
+    "id": "panels/tag-gold",
+    "path": "assets/panels/tag-gold.svg",
+    "width": 300,
+    "height": 84,
+    "slice": [
+      34,
+      46,
+      39,
+      46
+    ]
+  },
+  {
+    "id": "panels/tag-green",
+    "path": "assets/panels/tag-green.svg",
+    "width": 300,
+    "height": 84,
+    "slice": [
+      34,
+      46,
+      39,
+      46
+    ]
+  },
+  {
+    "id": "panels/tag-jade",
+    "path": "assets/panels/tag-jade.svg",
+    "width": 300,
+    "height": 84,
+    "slice": [
+      34,
+      46,
+      39,
+      46
+    ]
+  },
+  {
+    "id": "panels/tag-night",
+    "path": "assets/panels/tag-night.svg",
+    "width": 300,
+    "height": 84,
+    "slice": [
+      34,
+      46,
+      39,
+      46
+    ]
+  },
+  {
+    "id": "panels/tag-ruby",
+    "path": "assets/panels/tag-ruby.svg",
+    "width": 300,
+    "height": 84,
+    "slice": [
+      34,
+      46,
+      39,
+      46
+    ]
+  },
+  {
+    "id": "panels/tag-violet",
+    "path": "assets/panels/tag-violet.svg",
+    "width": 300,
+    "height": 84,
+    "slice": [
+      34,
+      46,
+      39,
+      46
+    ]
+  },
+  {
+    "id": "panels/track-blue",
+    "path": "assets/panels/track-blue.svg",
+    "width": 324,
+    "height": 50,
+    "slice": [
+      20,
+      33,
+      23,
+      33
+    ]
+  },
+  {
+    "id": "panels/track-gold",
+    "path": "assets/panels/track-gold.svg",
+    "width": 324,
+    "height": 50,
+    "slice": [
+      20,
+      33,
+      23,
+      33
+    ]
+  },
+  {
+    "id": "panels/track-green",
+    "path": "assets/panels/track-green.svg",
+    "width": 324,
+    "height": 50,
+    "slice": [
+      20,
+      33,
+      23,
+      33
+    ]
+  },
+  {
+    "id": "panels/track-jade",
+    "path": "assets/panels/track-jade.svg",
+    "width": 324,
+    "height": 50,
+    "slice": [
+      20,
+      33,
+      23,
+      33
+    ]
+  },
+  {
+    "id": "panels/track-night",
+    "path": "assets/panels/track-night.svg",
+    "width": 324,
+    "height": 50,
+    "slice": [
+      20,
+      33,
+      23,
+      33
+    ]
+  },
+  {
+    "id": "panels/track-ruby",
+    "path": "assets/panels/track-ruby.svg",
+    "width": 324,
+    "height": 50,
+    "slice": [
+      20,
+      33,
+      23,
+      33
+    ]
+  },
+  {
+    "id": "panels/track-violet",
+    "path": "assets/panels/track-violet.svg",
+    "width": 324,
+    "height": 50,
+    "slice": [
+      20,
+      33,
+      23,
+      33
+    ]
+  },
+  {
+    "id": "patterns/region-1",
+    "path": "assets/patterns/region-1.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "patterns/region-2",
+    "path": "assets/patterns/region-2.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "patterns/region-3",
+    "path": "assets/patterns/region-3.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "patterns/region-4",
+    "path": "assets/patterns/region-4.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "patterns/region-5",
+    "path": "assets/patterns/region-5.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "patterns/region-6",
+    "path": "assets/patterns/region-6.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "patterns/region-7",
+    "path": "assets/patterns/region-7.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "patterns/region-8",
+    "path": "assets/patterns/region-8.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "patterns/region-9",
+    "path": "assets/patterns/region-9.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "royals/cat-idle",
+    "path": "assets/royals/cat-idle.png",
+    "width": 498,
+    "height": 498
+  },
+  {
+    "id": "royals/cat-think",
+    "path": "assets/royals/cat-think.png",
+    "width": 498,
+    "height": 498
+  },
+  {
+    "id": "royals/cat-win",
+    "path": "assets/royals/cat-win.png",
+    "width": 498,
+    "height": 498
+  },
+  {
+    "id": "royals/queen-idle",
+    "path": "assets/royals/queen-idle.png",
+    "width": 498,
+    "height": 498
+  },
+  {
+    "id": "royals/queen-think",
+    "path": "assets/royals/queen-think.png",
+    "width": 498,
+    "height": 498
+  },
+  {
+    "id": "royals/queen-win",
+    "path": "assets/royals/queen-win.png",
+    "width": 498,
+    "height": 498
+  },
+  {
+    "id": "tiles/calm-1",
+    "path": "assets/tiles/calm-1.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/calm-2",
+    "path": "assets/tiles/calm-2.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/calm-3",
+    "path": "assets/tiles/calm-3.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/calm-4",
+    "path": "assets/tiles/calm-4.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/calm-5",
+    "path": "assets/tiles/calm-5.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/calm-6",
+    "path": "assets/tiles/calm-6.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/calm-7",
+    "path": "assets/tiles/calm-7.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/calm-8",
+    "path": "assets/tiles/calm-8.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/calm-9",
+    "path": "assets/tiles/calm-9.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/classic-1",
+    "path": "assets/tiles/classic-1.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/classic-2",
+    "path": "assets/tiles/classic-2.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/classic-3",
+    "path": "assets/tiles/classic-3.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/classic-4",
+    "path": "assets/tiles/classic-4.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/classic-5",
+    "path": "assets/tiles/classic-5.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/classic-6",
+    "path": "assets/tiles/classic-6.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/classic-7",
+    "path": "assets/tiles/classic-7.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/classic-8",
+    "path": "assets/tiles/classic-8.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/classic-9",
+    "path": "assets/tiles/classic-9.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/contrast-1",
+    "path": "assets/tiles/contrast-1.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/contrast-2",
+    "path": "assets/tiles/contrast-2.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/contrast-3",
+    "path": "assets/tiles/contrast-3.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/contrast-4",
+    "path": "assets/tiles/contrast-4.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/contrast-5",
+    "path": "assets/tiles/contrast-5.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/contrast-6",
+    "path": "assets/tiles/contrast-6.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/contrast-7",
+    "path": "assets/tiles/contrast-7.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/contrast-8",
+    "path": "assets/tiles/contrast-8.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tiles/contrast-9",
+    "path": "assets/tiles/contrast-9.svg",
+    "width": 96,
+    "height": 96
+  },
+  {
+    "id": "tools/broken-heart",
+    "path": "assets/tools/broken-heart.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/check",
+    "path": "assets/tools/check.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/compass",
+    "path": "assets/tools/compass.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/hint",
+    "path": "assets/tools/hint.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/hourglass",
+    "path": "assets/tools/hourglass.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/inspect",
+    "path": "assets/tools/inspect.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/laurel",
+    "path": "assets/tools/laurel.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/lock",
+    "path": "assets/tools/lock.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/scroll",
+    "path": "assets/tools/scroll.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/shield",
+    "path": "assets/tools/shield.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/speaker",
+    "path": "assets/tools/speaker.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/star",
+    "path": "assets/tools/star.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/stats",
+    "path": "assets/tools/stats.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/streak",
+    "path": "assets/tools/streak.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/vibration",
+    "path": "assets/tools/vibration.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "tools/watch",
+    "path": "assets/tools/watch.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/bridge",
+    "path": "assets/town/bridge.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/fountain",
+    "path": "assets/town/fountain.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/garden",
+    "path": "assets/town/garden.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/gate",
+    "path": "assets/town/gate.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/gazebo",
+    "path": "assets/town/gazebo.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/library",
+    "path": "assets/town/library.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/mansion",
+    "path": "assets/town/mansion.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/market",
+    "path": "assets/town/market.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/oasis",
+    "path": "assets/town/oasis.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/observatory",
+    "path": "assets/town/observatory.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/palace",
+    "path": "assets/town/palace.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/palms",
+    "path": "assets/town/palms.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/rose-house",
+    "path": "assets/town/rose-house.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/teal-house",
+    "path": "assets/town/teal-house.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/tower",
+    "path": "assets/town/tower.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "town/windmill",
+    "path": "assets/town/windmill.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/amethyst",
+    "path": "assets/treasure/amethyst.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/bronze",
+    "path": "assets/treasure/bronze.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/chest-gold",
+    "path": "assets/treasure/chest-gold.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/chest-open",
+    "path": "assets/treasure/chest-open.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/chest-silver",
+    "path": "assets/treasure/chest-silver.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/chest-wood",
+    "path": "assets/treasure/chest-wood.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/coin",
+    "path": "assets/treasure/coin.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/coins",
+    "path": "assets/treasure/coins.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/crystals",
+    "path": "assets/treasure/crystals.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/diamond",
+    "path": "assets/treasure/diamond.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/emerald",
+    "path": "assets/treasure/emerald.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/gold",
+    "path": "assets/treasure/gold.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/key",
+    "path": "assets/treasure/key.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/royal",
+    "path": "assets/treasure/royal.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/ruby",
+    "path": "assets/treasure/ruby.png",
+    "width": 328,
+    "height": 328
+  },
+  {
+    "id": "treasure/silver",
+    "path": "assets/treasure/silver.png",
+    "width": 328,
+    "height": 328
+  }
+]

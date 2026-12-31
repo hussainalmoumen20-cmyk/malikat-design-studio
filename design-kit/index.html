@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Malikat • Art library</title>
+<link rel="stylesheet" href="styles/malikat.css">
+<style>
+*{box-sizing:border-box}body.mk{margin:0;background:#110e25;color:#fff8ec}main{max-width:1150px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:22px}header img{width:150px}header a,summary{color:#ffd981}h1,h2{font-family:'Malikat Display',sans-serif;line-height:1.2;margin:12px 0}h1{font-size:clamp(32px,5vw,54px)}p,small{color:#cdc4ea}section{border-radius:26px;overflow:hidden;background:linear-gradient(115deg,#453278,#221747);display:flex;align-items:center;flex-wrap:wrap-reverse}article{padding:28px;flex:1 1 310px}aside{width:45%;min-height:360px;position:relative;display:grid;place-items:center;align-content:end;background:url(assets/backgrounds/terrace.webp) center 55%/cover;padding:14px}aside img{height:290px;filter:drop-shadow(0 6px 6px #140942aa)}aside button.mk-action{padding-inline:36px}aside i{position:absolute;inset:0;margin:auto;width:300px;height:300px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav button,input,select,article button{font:inherit;color:#fff;background:#2b2347;border:1px solid #66568b;border-radius:12px;padding:10px 14px;min-height:44px;min-width:0}button,summary,select{cursor:pointer}button[aria-pressed=true]{background:#ffd373;color:#231234;font-weight:bold}input{flex:1 1 160px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(145px,44%),1fr));gap:10px}#grid a{padding:12px;background:#251e41;border-radius:14px;text-decoration:none;color:white;font:13px/1.45 system-ui;overflow-wrap:anywhere}#grid a:hover{background:#403268}#grid img{width:100%;height:112px;object-fit:contain;display:block;margin-bottom:10px}#grid.pages{grid-template-columns:repeat(auto-fill,minmax(min(225px,100%),1fr))}#grid.pages img{height:auto}small{display:block}#count{margin:12px 0} @media(max-width:640px){main{padding:12px}aside{width:100%;min-height:270px}aside img{height:210px}article{padding:18px}}
+</style><body class="mk"><main><header><img alt="Malikat" src="assets/brand/wordmark.svg"><a href="board-demo.html">Try board layers ↗</a><a href="menus/index.html">Menus ↗</a><a href="puzzles/index.html">Puzzles ↗</a></header>
+<section><article><small>MOON GARDENS &nbsp; / &nbsp; UI KIT 01</small><h1>Royal art library</h1><p id="intro"></p><p>Try the reward button to preview the pressed state and victory pose. Open any item below to view the original file.</p><button id="lang">العربية</button> <button id="hero">Switch hero</button></article>
+<aside><img alt="" id="actor" src="assets/royals/queen-idle.png"><button id="action" class="mk-action">Celebrate</button></aside></section>
+<nav><button aria-pressed="true" id="art">Assets</button><button aria-pressed="false" id="pages">Screens</button><select aria-label="Category" id="group"><option value="">All categories</option></select><input type="search" placeholder="Find an item" id="search" aria-label="Find an item"></nav><p id="count"></p><div id="grid"></div></main>
+<script src="catalog.js"></script><script>
+const $=id=>document.getElementById(id)
+let actor='queen',ar=false,mode=false,timer
+$('intro').textContent=assets.length+' individual files • '+screens.length+' screen references'
+$('hero').onclick=()=>{actor=actor==='queen'?'cat':'queen';pose('idle')}
+function pose(p){$('actor').src='assets/royals/'+actor+'-'+p+'.png'}
+$('lang').onclick=()=>{ar=!ar;$('action').dir=ar?'rtl':'ltr';$('action').lang=ar?'ar':'en';$('action').textContent=ar?'احتفل':'Celebrate';$('lang').textContent=ar?'English':'العربية'}
+$('action').onclick=()=>{clearTimeout(timer);pose('win');let el=document.createElement('i');el.className='mk-flash';$('actor').after(el);setTimeout(()=>el.remove(),650);timer=setTimeout(()=>pose('idle'),1200)}
+for(let g of new Set(assets.map(a=>a.id.split('/')[0])))$('group').add(new Option(g,g))
+function render(){
+let q=$('search').value.toLowerCase(),g=$('group').value
+let items=(mode?screens:assets).filter(a=>(mode||!g||a.id.startsWith(g+'/'))&&JSON.stringify(a).toLowerCase().includes(q))
+$('grid').className=mode||g==='backgrounds'?'pages':''
+$('count').textContent=items.length+' items'
+$('grid').innerHTML=items.map(a=>`<a target="_blank" href="${a.file||a.path}"><img loading="lazy" alt="" src="${a.file||a.path}">${a.name||a.id}<small>${mode?a.scene+' • '+a.feature:a.width+' × '+a.height+' • '+a.path.split('.').pop().toUpperCase()}</small></a>`).join('')
+}
+function change(m){mode=m;$('group').hidden=m;$('pages').setAttribute('aria-pressed',m);$('art').setAttribute('aria-pressed',!m);$('search').value='';render()}
+$('art').onclick=()=>change(false);$('pages').onclick=()=>change(true);$('search').oninput=$('group').onchange=render;render()
+</script></body></html>

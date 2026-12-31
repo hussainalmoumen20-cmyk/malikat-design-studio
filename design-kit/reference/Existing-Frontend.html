@@ -1,0 +1,443 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>الملكات · Malikat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#141329,#322653 54%,#aa6589 93%);background-attachment:fixed;color:#fff7eb;font:16px Arial,sans-serif;min-height:100svh;--gold:#ffda93}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header,section,nav,button,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{max-width:1110px;margin:auto;padding:21px 4%;height:86px}
+strong{display:flex;align-items:center;gap:10px;font:bold 30px Georgia,serif}
+svg{width:22px;height:22px;flex:none}strong svg{color:var(--gold);width:41px;height:41px}
+button{background:#302a48dc;border:1px solid #ffffff30;color:inherit;border-radius:14px;font:600 15px Arial;padding:11px 15px;justify-content:center;cursor:pointer;touch-action:manipulation}
+button:hover{filter:brightness(1.16)}button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:default}
+main{margin:1vh auto 0;width:min(92vw, max(350px,58svh),530px);text-align:center;padding-bottom:20px}
+section{height:58px;font-weight:bold;font-size:17px}
+section span{display:flex;align-items:center;gap:7px;direction:ltr;font-variant-numeric:tabular-nums}
+section svg,nav svg{color:var(--gold)}#level{color:var(--gold);background:#ffffff0d;border-color:#ffdb9559;border-radius:30px}
+#board{direction:ltr;display:grid;aspect-ratio:1;background:#211b33;overflow:hidden;border:4px solid #211b33;border-radius:18px;box-shadow:0 0 0 1px #ffdf9fba,0 15px 42px #0b061b55;margin:7px 0 16px}
+#board button{border-radius:0;padding:0;color:#251b35;border:0;position:relative;min-width:0}
+#board svg{position:absolute;width:66%;height:66%;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.6)}}
+#board .bad{box-shadow:inset 0 0 0 4px #c22548;color:#a91032}
+nav{margin-top:16px}nav button{flex:1;height:54px;padding:0;background:#241e3be8}#hint,.primary{background:var(--gold);color:#31203d}#hint svg{color:inherit}
+p{line-height:1.65;margin:10px 0}#msg{font-size:15px;text-shadow:0 1px 4px #120e28}
+dialog{color:inherit;background:#241e3afc;border:1px solid #78608c;border-radius:24px;width:min(92vw,410px);padding:24px;box-shadow:0 18px 70px #11092377}
+dialog::backdrop{background:#0d091cc9;backdrop-filter:blur(5px)}h2{color:var(--gold);margin:0}dialog button{margin:4px 0}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;direction:ltr}.grid button{padding:10px 0;margin:0}.primary2{border-color:var(--gold)}.done{color:#94f1d0}dialog .primary{width:100%;margin-top:18px}
+@media(max-width:600px){#moon{display:none}.primary2{border-color:var(--gold)}header{height:72px}strong{font-size:24px}header button{padding:10px}nav button{font-size:14px;gap:5px}main{margin-top:4vh}#msg{font-size:14px}}
+@media(max-height:720px){header{height:60px}main{margin-top:0}nav{margin-top:8px}}
+</style>
+<svg id="sky" preserveAspectRatio="none" viewBox="0 0 1440 950" aria-hidden="true">
+<defs><radialGradient id="glow"><stop stop-color="#ffdb94" stop-opacity=".21"/><stop offset="1" stop-color="#ffd598" stop-opacity="0"/></radialGradient>
+<g id="tower"><path d="M-17 0V-126H-23V-135Q-28-155 0-180Q28-155 23-135V-126H17V0Z"/><path d="M0-175V-199" stroke="currentColor" stroke-width="3"/><path fill="#f6b785" d="M-4-96V-111Q0-120 4-111V-96Z"/></g>
+<g id="palace"><path d="M0 0V-106H30Q12-145 80-190Q148-145 130-106H160V0Z"/><use href="#tower" x="3"/><use href="#tower" x="157"/><path stroke="currentColor" stroke-width="3" d="M80-189V-214"/><path fill="#fbc293" d="M75-60V-85Q80-95 85-85V-60ZM50-60V-85Q55-95 60-85V-60ZM100-60V-85Q105-95 110-85V-60Z"/></g></defs>
+<g id="stars"></g><g id="moon" transform="translate(250 216)"><circle r="161" fill="url(#glow)"/><path d="M20-55A58 58 0 1 0 54 22A51 51 0 0 1 20-55" fill="#ffe3a6"/></g>
+<path fill="#634473" d="M0 493L180 598 318 546 600 735 980 650 1190 512 1260 535 1440 419V950H0"/>
+<path fill="#483360" d="M0 560Q250 720 520 681T950 761L1440 532V950H0"/>
+<g color="#312347" fill="currentColor"><use href="#palace" transform="translate(1080 741) scale(.8)"/><use href="#palace" transform="translate(1230 704) scale(1.24)"/><use href="#tower" x="301" y="745"/><use href="#palace" transform="translate(95 718) scale(.69)"/><path d="M0 631Q350 748 710 797Q1250 670 1440 613V950H0"/></g>
+<path fill="#1b172f" d="M0 662Q310 829 669 854T1440 653V950H0"/><g id="trees" fill="#141128"/></svg>
+<header><strong id="brand"></strong><div class="line"><button id="lang"></button><button id="help"></button></div></header>
+<main><section><span id="count"></span><button id="level"></button><span id="time"></span></section>
+<div id="board"></div><p id="msg" aria-live="polite"></p>
+<nav><button id="undo"></button><button id="reset"></button><button id="hint"></button></nav></main>
+<dialog id="modal"></dialog>
+<script>const levels=[[[0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 2, 3, 1, 1, 4, 0, 2, 3, 3, 1, 4, 2, 2, 4, 4, 4, 4, 2, 2, 4, 4, 4, 5, 5, 5], [3, 7, 17, 18, 26, 34]], [[1, 1, 1, 1, 0, 2, 1, 1, 1, 1, 1, 2, 1, 3, 3, 1, 2, 2, 3, 3, 3, 3, 4, 4, 3, 3, 4, 4, 4, 4, 5, 3, 4, 4, 4, 4], [4, 8, 17, 19, 27, 30]], [[0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 3, 2, 1, 1, 1, 3, 3, 2, 4, 4, 1, 4, 4, 4, 4, 5, 5, 4, 4, 4, 5, 5, 5], [1, 10, 14, 18, 27, 35]], [[2, 3, 3, 0, 4, 1, 2, 3, 3, 3, 4, 1, 2, 3, 3, 3, 4, 4, 5, 3, 3, 3, 4, 4, 5, 3, 3, 4, 4, 4, 5, 5, 3, 4, 4, 4], [3, 11, 12, 20, 28, 31]], [[0, 0, 1, 1, 2, 2, 3, 1, 1, 2, 2, 2, 3, 3, 3, 3, 2, 2, 4, 4, 3, 3, 2, 2, 4, 4, 3, 5, 5, 2, 4, 5, 5, 5, 5, 2], [0, 8, 17, 21, 25, 34]], [[1, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 2, 5, 3, 3, 4, 2, 2, 5, 5, 5, 4, 2, 2, 5, 5, 5, 5, 2, 2], [5, 8, 16, 19, 27, 30]], [[1, 2, 2, 0, 0, 0, 1, 2, 2, 2, 2, 0, 1, 2, 2, 2, 5, 0, 4, 4, 2, 2, 5, 3, 4, 4, 4, 4, 5, 5, 4, 4, 4, 4, 5, 5], [3, 6, 14, 23, 25, 34]], [[3, 3, 3, 3, 0, 2, 3, 3, 1, 2, 2, 2, 3, 3, 3, 2, 2, 2, 3, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 5, 5, 4, 4, 4, 4], [4, 8, 17, 18, 27, 31]], [[0, 2, 1, 1, 1, 1, 0, 2, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2, 3, 3, 4, 2, 2, 2, 3, 4, 4, 2, 2, 5, 4, 4, 4], [0, 10, 13, 21, 29, 32]], [[0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 1, 2, 2, 3, 3, 1, 1, 2, 2, 3, 4, 4, 4, 2, 2, 3, 5, 5, 4], [1, 10, 12, 20, 29, 33]], [[0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 0, 1, 1, 1, 2, 2, 0, 0, 3, 3, 4, 4, 4, 3, 3, 3, 4, 4, 4, 3, 5, 3], [1, 9, 12, 23, 26, 34]], [[1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 4, 4, 2, 0, 0, 0, 4, 4, 4, 4, 3, 5, 4, 4, 4, 4, 3, 5, 4, 4, 4, 4, 5, 5], [3, 6, 14, 22, 25, 35]], [[1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 2, 2, 1, 1, 0, 0, 2, 2, 2, 3, 4, 4, 2, 2, 4, 4, 4, 4, 5, 5, 4, 4, 4, 4], [4, 8, 12, 21, 29, 31]], [[1, 1, 1, 2, 0, 0, 1, 1, 2, 2, 0, 2, 1, 1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 3, 4, 4, 4, 2, 3, 3, 4, 4, 5, 2, 3, 3], [4, 7, 15, 23, 24, 32]], [[2, 0, 0, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 3, 3, 3, 4, 4, 4, 3, 3, 4, 4, 4, 4, 3, 5, 4, 4, 4, 4], [2, 11, 15, 18, 28, 31]], [[1, 1, 1, 1, 2, 0, 2, 1, 1, 1, 1, 2, 2, 2, 1, 1, 3, 2, 2, 2, 2, 1, 1, 3, 2, 2, 2, 2, 6, 6, 6, 2, 2, 4, 4, 5, 6, 6, 4, 4, 4, 4, 6, 6, 6, 6, 6, 4, 4], [5, 8, 18, 23, 34, 35, 45]], [[2, 2, 0, 0, 0, 1, 1, 2, 2, 2, 0, 1, 1, 1, 2, 2, 2, 3, 3, 1, 1, 2, 2, 2, 3, 3, 1, 1, 5, 2, 2, 3, 3, 4, 4, 5, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 3, 6, 4], [2, 11, 15, 24, 34, 35, 47]], [[0, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 2, 3, 1, 1, 2, 2, 2, 2, 3, 3, 2, 2, 2, 2, 2, 3, 3, 5, 5, 5, 4, 4, 5, 5, 5, 5, 5, 4, 6, 5, 5, 5, 5, 5, 5, 6], [0, 9, 18, 22, 33, 38, 48]], [[0, 1, 1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 1, 3, 3, 4, 4, 5, 2, 4, 4, 4, 4, 5, 5, 5, 4, 6, 6, 6, 6, 5, 5, 4, 6, 6, 6, 6, 6, 5], [0, 9, 19, 22, 31, 41, 46]], [[1, 1, 1, 0, 0, 4, 4, 2, 2, 1, 1, 4, 4, 4, 2, 2, 1, 1, 4, 4, 4, 2, 2, 4, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 4, 4, 4, 4, 6, 5, 5, 4, 4, 4, 4, 6], [4, 9, 14, 24, 33, 36, 48]], [[0, 2, 2, 2, 3, 1, 1, 2, 2, 2, 2, 3, 3, 1, 2, 2, 2, 2, 3, 3, 3, 2, 3, 3, 3, 3, 3, 3, 5, 5, 3, 4, 3, 3, 3, 5, 5, 5, 3, 3, 3, 3, 5, 5, 6, 6, 6, 3, 3], [0, 13, 16, 26, 31, 36, 46]], [[2, 2, 2, 2, 0, 1, 1, 2, 2, 2, 3, 3, 1, 1, 2, 2, 2, 3, 3, 3, 1, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 3, 3, 3, 3, 4, 4, 6, 5, 3, 3, 3, 4, 6, 6, 5, 3, 3, 3], [4, 13, 16, 26, 28, 38, 43]], [[3, 0, 0, 0, 2, 1, 1, 3, 0, 2, 2, 2, 2, 1, 3, 3, 2, 2, 2, 2, 2, 3, 3, 3, 2, 2, 2, 2, 4, 3, 3, 3, 5, 5, 5, 6, 6, 3, 3, 5, 5, 5, 6, 6, 3, 3, 5, 5, 5], [3, 13, 18, 23, 28, 40, 43]], [[1, 0, 0, 0, 0, 2, 2, 1, 4, 4, 2, 2, 2, 3, 4, 4, 2, 2, 2, 3, 3, 4, 4, 4, 3, 3, 3, 3, 4, 4, 4, 3, 3, 3, 3, 4, 4, 6, 3, 3, 3, 5, 4, 4, 6, 3, 3, 3, 3], [4, 7, 17, 26, 29, 41, 44]], [[1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 2, 2, 0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 5, 4, 2, 4, 2, 4, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6], [4, 8, 17, 27, 30, 35, 47]], [[1, 1, 0, 0, 0, 0, 6, 1, 1, 0, 0, 0, 6, 6, 1, 1, 4, 2, 6, 6, 6, 4, 4, 4, 6, 6, 3, 3, 4, 4, 4, 6, 6, 5, 3, 4, 4, 6, 6, 6, 5, 5, 4, 4, 4, 6, 6, 6, 6], [2, 7, 17, 26, 29, 41, 46]], [[1, 1, 0, 0, 3, 3, 3, 1, 1, 3, 3, 3, 2, 2, 1, 3, 3, 3, 3, 2, 2, 1, 1, 3, 3, 3, 3, 3, 4, 1, 5, 5, 5, 3, 3, 4, 6, 5, 5, 5, 5, 5, 6, 6, 6, 6, 5, 5, 5], [3, 8, 20, 25, 28, 40, 44]], [[3, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 1, 3, 3, 3, 2, 0, 0, 5, 3, 3, 2, 2, 0, 5, 5, 6, 4, 4, 2, 5, 5, 5, 6, 6, 6, 5, 5, 5, 5, 6, 6, 5, 5, 5, 5, 5], [4, 13, 17, 21, 30, 40, 43]], [[1, 3, 3, 2, 2, 0, 2, 1, 3, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2, 4, 4, 3, 3, 2, 5, 2, 4, 4, 3, 2, 2, 5, 5, 4, 4, 3, 2, 2, 5, 5, 5, 5, 6, 6, 6, 6, 5, 5, 5], [5, 7, 17, 22, 34, 39, 44]], [[1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 2, 2, 4, 4, 3, 1, 1, 1, 2, 4, 4, 4, 1, 5, 5, 2, 4, 6, 6, 6, 5, 5, 5, 6, 6, 6, 5, 5, 5, 5], [6, 10, 19, 23, 28, 39, 43]], [[5, 5, 5, 1, 1, 1, 2, 0, 5, 5, 5, 1, 1, 1, 2, 2, 5, 5, 5, 5, 1, 2, 2, 2, 4, 5, 5, 3, 1, 1, 2, 2, 4, 5, 5, 6, 6, 6, 6, 2, 7, 5, 5, 5, 6, 6, 6, 2, 7, 7, 6, 6, 6, 6, 6, 2, 7, 7, 6, 6, 6, 6, 2, 2], [7, 12, 22, 27, 32, 42, 53, 57]], [[2, 2, 2, 1, 1, 1, 1, 0, 2, 2, 2, 2, 2, 1, 4, 4, 2, 2, 2, 2, 2, 4, 4, 4, 2, 2, 2, 3, 2, 4, 4, 4, 2, 2, 2, 2, 4, 4, 4, 4, 2, 2, 2, 5, 5, 5, 4, 4, 6, 6, 6, 5, 5, 5, 5, 5, 7, 6, 6, 6, 5, 5, 5, 5], [7, 13, 17, 27, 38, 44, 50, 56]], [[3, 1, 1, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 1, 1, 1, 4, 4, 3, 3, 3, 1, 1, 5, 4, 4, 6, 6, 6, 6, 6, 5, 5, 5, 6, 6, 6, 6, 6, 6, 5, 5, 6, 7, 7, 6, 6, 6, 5, 5], [4, 10, 22, 24, 39, 45, 51, 57]], [[0, 0, 0, 1, 3, 2, 2, 2, 3, 3, 3, 1, 3, 2, 2, 2, 3, 3, 3, 3, 3, 2, 2, 2, 3, 3, 3, 3, 5, 4, 4, 4, 3, 3, 3, 5, 5, 4, 4, 4, 3, 3, 3, 5, 5, 5, 4, 4, 3, 3, 5, 5, 5, 5, 5, 6, 7, 3, 3, 5, 5, 5, 5, 5], [1, 11, 21, 26, 38, 44, 55, 56]], [[2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 1, 0, 0, 0, 0, 2, 2, 2, 1, 0, 0, 0, 0, 2, 2, 2, 3, 3, 4, 0, 4, 2, 2, 2, 2, 3, 4, 4, 4, 5, 5, 5, 5, 5, 5, 4, 4, 5, 5, 5, 5, 5, 4, 4, 6, 7, 5, 5, 5, 5, 4, 4, 6], [5, 11, 17, 28, 38, 42, 55, 56]], [[1, 0, 0, 0, 2, 2, 2, 4, 1, 0, 2, 2, 2, 4, 4, 4, 3, 3, 3, 2, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 4, 3, 6, 6, 4, 4, 4, 4, 4, 3, 6, 6, 6, 6, 5, 5, 5, 6, 6, 6, 6, 6, 5, 7, 7, 6, 6, 6, 6, 6, 7, 7, 7], [2, 8, 19, 25, 37, 47, 52, 62]], [[0, 0, 1, 1, 1, 1, 1, 1, 0, 3, 3, 1, 1, 1, 1, 1, 0, 3, 3, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 1, 3, 3, 3, 3, 6, 1, 1, 4, 5, 6, 6, 6, 6, 6, 1, 4, 6, 6, 6, 6, 6, 6, 7, 4, 6, 6, 6, 6, 6, 7, 7, 4], [1, 14, 20, 26, 39, 40, 51, 61]], [[3, 3, 3, 3, 2, 2, 2, 0, 3, 3, 1, 3, 2, 2, 2, 0, 3, 3, 3, 3, 2, 2, 2, 2, 3, 3, 3, 3, 6, 2, 2, 2, 3, 3, 4, 4, 6, 6, 6, 2, 6, 6, 4, 6, 6, 5, 5, 5, 6, 6, 6, 6, 6, 5, 5, 5, 7, 6, 6, 6, 6, 5, 5, 5], [7, 10, 21, 25, 35, 46, 52, 56]], [[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 1, 1, 0, 0, 2, 2, 2, 2, 1, 1, 0, 2, 2, 2, 2, 3, 4, 4, 4, 4, 5, 2, 2, 3, 4, 5, 5, 5, 5, 3, 3, 3, 6, 6, 5, 5, 5, 3, 3, 3, 6, 6, 5, 5, 5, 3, 7, 3], [3, 9, 21, 31, 34, 44, 48, 62]], [[2, 2, 1, 1, 1, 0, 0, 0, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 4, 1, 2, 2, 2, 2, 2, 3, 4, 4, 2, 2, 2, 2, 4, 4, 4, 4, 5, 2, 2, 6, 4, 4, 4, 4, 7, 6, 6, 6, 6, 4, 4, 4, 7, 7, 6, 6, 6, 4, 4, 4], [6, 12, 18, 29, 39, 40, 51, 57]], [[2, 0, 0, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 3, 3, 1, 1, 2, 2, 5, 5, 3, 4, 4, 4, 2, 2, 5, 5, 5, 4, 4, 6, 2, 5, 5, 5, 5, 5, 5, 6, 7, 7, 5, 5, 5, 6, 6, 6], [2, 13, 16, 28, 38, 43, 55, 57]], [[0, 0, 0, 3, 3, 3, 3, 2, 3, 3, 1, 3, 3, 2, 2, 2, 3, 3, 3, 3, 2, 2, 2, 2, 5, 3, 3, 5, 2, 2, 2, 2, 5, 5, 5, 5, 4, 4, 2, 2, 5, 5, 5, 5, 5, 2, 2, 2, 5, 5, 5, 7, 7, 7, 2, 6, 5, 5, 5, 7, 7, 7, 6, 6], [0, 10, 22, 25, 37, 43, 55, 60]], [[1, 1, 1, 4, 4, 0, 0, 2, 1, 1, 1, 4, 4, 4, 4, 2, 1, 4, 4, 4, 4, 4, 4, 2, 3, 4, 4, 4, 4, 4, 4, 4, 3, 5, 4, 4, 4, 4, 4, 4, 5, 5, 4, 4, 4, 4, 4, 6, 5, 5, 4, 4, 4, 6, 6, 6, 5, 4, 4, 4, 7, 7, 7, 7], [5, 10, 23, 24, 35, 41, 54, 60]], [[0, 0, 4, 4, 4, 1, 1, 1, 0, 0, 4, 4, 4, 1, 1, 1, 0, 2, 2, 4, 4, 1, 1, 3, 4, 4, 4, 4, 4, 1, 3, 3, 4, 4, 4, 4, 4, 4, 5, 3, 4, 4, 4, 4, 4, 4, 5, 3, 4, 4, 4, 4, 6, 4, 4, 3, 4, 4, 7, 7, 4, 4, 4, 4], [0, 13, 17, 31, 35, 46, 52, 58]], [[0, 0, 0, 0, 2, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 6, 6, 2, 2, 2, 2, 1, 3, 4, 6, 6, 6, 2, 5, 1, 3, 6, 6, 6, 6, 6, 5, 1, 3, 7, 6, 6, 6, 6, 6, 6, 3, 7, 7, 7, 6, 6, 6, 6, 6], [2, 14, 20, 31, 32, 45, 51, 57]], [[1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4, 4, 2, 3, 3], [3, 5, 12, 19, 21]], [[2, 1, 1, 0, 0, 2, 4, 1, 4, 4, 2, 4, 4, 4, 4, 4, 4, 4, 3, 3, 4, 4, 4, 4, 3], [4, 7, 10, 18, 21]], [[0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2, 3, 3, 4, 2, 2, 3, 3, 4, 4, 2], [0, 7, 14, 16, 23]], [[0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 2, 3, 3, 1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4], [1, 8, 10, 17, 24]], [[2, 2, 0, 3, 3, 2, 3, 3, 3, 1, 2, 3, 3, 3, 3, 2, 2, 3, 3, 3, 4, 4, 4, 4, 3], [2, 9, 10, 18, 21]], [[1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 3, 3, 1, 2, 2, 3, 3, 4, 2, 2, 3, 3, 4, 4, 4], [4, 6, 13, 15, 22]], [[2, 2, 0, 1, 1, 2, 2, 2, 1, 1, 2, 2, 1, 1, 1, 4, 2, 2, 3, 3, 4, 2, 2, 3, 3], [2, 9, 11, 18, 20]], [[0, 0, 0, 0, 0, 1, 0, 0, 2, 2, 1, 1, 3, 2, 2, 3, 3, 3, 3, 2, 3, 3, 3, 4, 2], [2, 5, 14, 16, 23]], [[2, 0, 0, 0, 0, 2, 0, 0, 1, 1, 2, 2, 2, 2, 2, 3, 2, 2, 4, 4, 2, 2, 4, 4, 4], [1, 9, 12, 15, 23]], [[0, 2, 2, 2, 1, 0, 2, 2, 1, 1, 2, 2, 2, 2, 3, 2, 4, 4, 3, 3, 4, 4, 4, 4, 3], [0, 8, 11, 19, 22]], [[2, 2, 2, 2, 3, 3, 3, 0, 0, 2, 2, 2, 3, 3, 3, 1, 3, 0, 2, 2, 2, 2, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 2, 2, 2, 3, 3, 3, 3, 6, 4, 5, 5, 7, 3, 3, 3, 3, 6, 4, 7, 7, 7, 7, 3, 7, 7, 6, 7, 7, 7, 7, 7, 7, 7, 8, 6, 7, 7, 7, 7, 7, 8, 8, 8], [8, 15, 20, 32, 37, 48, 54, 67, 79]], [[6, 6, 0, 0, 0, 2, 2, 3, 3, 6, 6, 6, 0, 2, 2, 2, 1, 3, 6, 6, 6, 2, 2, 2, 2, 3, 3, 6, 6, 6, 2, 2, 2, 2, 3, 3, 6, 6, 6, 2, 4, 2, 2, 3, 3, 6, 6, 5, 5, 7, 2, 7, 3, 3, 6, 7, 7, 7, 7, 7, 7, 7, 7, 6, 7, 8, 7, 7, 7, 7, 7, 7, 8, 8, 8, 7, 7, 7, 7, 7, 7], [3, 16, 23, 35, 40, 47, 54, 69, 73]], [[2, 2, 2, 3, 3, 3, 0, 0, 0, 2, 2, 1, 4, 3, 3, 3, 0, 3, 2, 4, 4, 4, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 3, 3, 3, 3, 4, 4, 4, 4, 5, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 7, 7, 4, 7, 5, 5, 5, 5, 6, 7, 7, 7, 7, 7, 7, 6, 6, 6, 7, 7, 7, 7, 7, 7, 8, 6, 6], [7, 11, 18, 32, 37, 49, 62, 66, 78]], [[3, 3, 3, 3, 0, 0, 0, 2, 2, 1, 3, 3, 3, 3, 0, 2, 2, 2, 5, 5, 5, 3, 3, 3, 2, 4, 2, 5, 5, 5, 5, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 5, 4, 4, 4, 6, 5, 5, 5, 5, 5, 4, 4, 4, 6, 6, 6, 5, 5, 5, 4, 4, 7, 6, 6, 5, 5, 5, 5, 5, 4, 7, 6, 8, 8, 5, 5, 5, 5, 5, 7], [5, 9, 24, 31, 43, 48, 55, 71, 74]], [[2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 1, 2, 7, 7, 0, 2, 2, 2, 2, 2, 7, 7, 7, 7, 2, 2, 2, 2, 7, 7, 7, 3, 7, 2, 2, 2, 4, 7, 7, 7, 7, 7, 2, 2, 2, 7, 7, 5, 7, 7, 7, 6, 8, 7, 7, 7, 5, 7, 7, 7, 6, 8, 7, 7, 7, 7, 7, 7, 7, 8, 8, 7, 7, 7, 7, 7, 7, 7], [8, 13, 20, 34, 39, 50, 54, 69, 73]], [[3, 3, 3, 0, 0, 0, 2, 2, 2, 3, 3, 3, 2, 0, 2, 2, 2, 1, 3, 3, 3, 2, 2, 2, 2, 2, 2, 3, 3, 3, 2, 2, 2, 2, 2, 4, 3, 7, 7, 7, 2, 2, 4, 4, 4, 7, 7, 5, 7, 6, 4, 4, 4, 4, 7, 7, 7, 7, 6, 6, 4, 4, 4, 7, 7, 7, 7, 7, 6, 4, 4, 4, 7, 8, 8, 7, 7, 6, 6, 4, 4], [4, 17, 24, 27, 43, 47, 59, 66, 73]], [[0, 0, 0, 3, 3, 4, 4, 4, 4, 2, 0, 3, 3, 3, 4, 4, 4, 1, 2, 3, 3, 3, 4, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 4, 4, 6, 6, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 4, 5, 5, 5, 6, 6, 6, 6, 6, 6, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 6, 6, 8, 8, 8, 8, 8, 8, 7], [1, 17, 18, 29, 40, 51, 57, 70, 77]], [[2, 2, 3, 3, 4, 4, 4, 0, 0, 2, 2, 1, 3, 4, 4, 4, 5, 0, 2, 2, 2, 3, 4, 4, 4, 5, 5, 2, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 2, 4, 4, 4, 5, 5, 5, 6, 6, 7, 7, 7, 5, 5, 5, 7, 6, 6, 8, 8, 7, 7, 7, 5, 7, 6, 6, 6, 8, 7, 7, 7, 7, 7, 6, 6, 6, 8, 8, 8, 7, 7, 7], [8, 11, 18, 30, 41, 52, 55, 69, 76]], [[0, 0, 3, 3, 3, 3, 3, 2, 2, 0, 4, 1, 3, 3, 3, 3, 2, 2, 4, 4, 4, 3, 3, 3, 3, 2, 2, 4, 4, 4, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 3, 3, 3, 3, 4, 4, 4, 4, 6, 5, 5, 3, 3, 6, 6, 6, 6, 6, 5, 5, 7, 7, 6, 6, 6, 6, 5, 5, 7, 7, 8, 6, 6, 6, 6, 6, 5, 5, 7, 8], [0, 11, 25, 31, 37, 50, 57, 69, 80]], [[0, 0, 0, 4, 4, 4, 4, 4, 5, 2, 0, 2, 4, 4, 4, 4, 1, 5, 2, 2, 2, 4, 4, 4, 4, 5, 5, 2, 2, 3, 3, 4, 4, 4, 5, 5, 7, 7, 7, 6, 4, 6, 5, 5, 5, 7, 7, 7, 6, 6, 6, 5, 5, 5, 7, 7, 7, 6, 6, 6, 8, 5, 5, 7, 7, 7, 7, 6, 6, 8, 8, 8, 7, 7, 7, 7, 7, 8, 8, 8, 8], [1, 16, 18, 29, 40, 53, 59, 66, 78]], [[0, 0, 4, 4, 4, 4, 3, 3, 2, 0, 4, 1, 4, 3, 3, 3, 3, 2, 4, 4, 4, 4, 3, 3, 3, 3, 2, 4, 4, 4, 4, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4, 5, 7, 7, 6, 6, 4, 4, 4, 4, 7, 7, 7, 6, 6, 4, 4, 4, 4, 8, 7, 7, 7, 6, 4, 4, 4, 8, 8, 7, 7, 7, 6], [0, 11, 26, 33, 37, 49, 61, 68, 75]], [[5, 5, 5, 5, 5, 5, 0, 0, 0, 5, 5, 5, 5, 3, 1, 3, 0, 2, 5, 5, 5, 5, 3, 3, 3, 3, 2, 5, 5, 5, 5, 5, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 3, 3, 3, 6, 5, 5, 5, 5, 5, 5, 3, 3, 6, 6, 8, 7, 7, 5, 5, 5, 5, 6, 6, 8, 7, 7, 7, 5, 5, 5, 6, 8, 8, 7, 7, 7, 5, 5, 5], [7, 14, 26, 33, 36, 48, 55, 67, 74]], [[4, 4, 2, 2, 2, 2, 0, 0, 0, 4, 4, 1, 2, 2, 2, 2, 0, 2, 4, 4, 4, 4, 2, 2, 2, 2, 2, 5, 4, 4, 4, 4, 2, 3, 2, 2, 5, 4, 4, 4, 4, 6, 6, 6, 6, 5, 5, 7, 6, 6, 6, 6, 6, 6, 5, 5, 7, 7, 6, 6, 6, 6, 6, 5, 7, 7, 7, 6, 6, 6, 6, 6, 7, 7, 7, 8, 6, 6, 6, 6, 6], [7, 11, 26, 33, 40, 45, 59, 64, 75]], [[2, 2, 2, 6, 6, 6, 6, 0, 0, 2, 2, 2, 6, 6, 6, 1, 6, 0, 2, 2, 2, 6, 6, 6, 6, 6, 6, 8, 2, 2, 3, 6, 6, 6, 6, 6, 8, 4, 4, 3, 6, 6, 6, 6, 6, 8, 8, 8, 8, 8, 5, 6, 6, 6, 8, 8, 8, 8, 8, 6, 6, 6, 6, 8, 8, 7, 8, 8, 6, 6, 6, 6, 8, 8, 8, 8, 8, 6, 6, 6, 6], [8, 15, 18, 30, 37, 50, 61, 65, 76]], [[0, 0, 0, 0, 2, 1, 1, 1, 8, 0, 0, 0, 0, 2, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 6, 6, 2, 2, 2, 2, 1, 3, 3, 4, 6, 6, 6, 2, 5, 1, 3, 3, 6, 6, 6, 6, 6, 5, 1, 3, 3, 7, 6, 6, 6, 6, 6, 6, 3, 3, 7, 7, 7, 6, 6, 6, 6, 6, 6], [8, 11, 24, 31, 43, 45, 59, 66, 73]]]</script><script>
+const $=id=>document.getElementById(id),icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>',
+crown=icon('<path fill="currentColor" d="M4.5 16L2 6l6 5 4-8 4 8 6-5-2.5 10Z"/><path d="M5 20H19"/>'),
+cross=icon('<path d="M7 7L17 17M7 17L17 7"/>'),
+clock=icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
+for(let i=0;i<170;i++)$('stars').innerHTML+='<path fill="#ffe6c5" opacity="'+Math.random()+'" transform="translate('+Math.random()*1440+' '+Math.random()*540+') scale('+(i%10?0.24:1)+')" d="M0-7L1.4-1.4 6 0 1.4 1.4 0 7-1.4 1.4-6 0-1.4-1.4Z"/>'
+for(let i=0;i<56;i++){let x=Math.random()*1440,h=70+Math.random()*208;$('trees').innerHTML+='<path transform="translate('+x+' '+(870+Math.sin(x/1440*Math.PI)*173+Math.random()*90)+')" d="M-49 150 Q-27 -'+h*.81+' 0 -'+h+' Q27 -'+h*.81+' 49 150Z"/>'}
+</script>
+<style>
+header{max-width:970px;height:72px;padding:12px 3%}
+main{width:min(87vw,max(320px,52svh),500px);margin:0 auto}
+#board{margin:0;position:relative;overflow:visible;border-radius:9px}
+#board button{overflow:hidden}#board button:first-child{border-start-start-radius:6px}
+#board button:before{content:attr(data-pattern);position:absolute;left:6%;top:4%;font-size:clamp(9px,1.3vw,13px);opacity:.55}
+#frame{position:relative;margin:27px 0 12px}
+#cols,#rows{display:flex;position:absolute;direction:ltr}
+#cols{top:-27px;width:100%;height:26px}#rows{left:-24px;height:100%;width:24px;flex-direction:column}
+#cols button,#rows button{background:transparent;border:0;padding:0;flex:1;font-size:12px;color:#ebdcfe}
+nav{gap:6px;margin:9px 0}nav button{font-size:14px;min-height:42px;height:auto;gap:5px;padding:10px 3px}
+#status,#msg{font-size:14px;line-height:1.45;margin:6px 0}#status{color:var(--gold);font-weight:bold}
+dialog{max-height:89svh;width:min(94vw,465px);padding:20px}dialog h2{font-size:22px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.cards button,.wide{margin:0;min-height:50px;justify-content:flex-start;text-align:start;padding:12px;gap:9px}
+.cards button{background:linear-gradient(120deg,#443661,#32284a)}
+.cards i{font:22px Georgia;color:var(--gold)}.wide,select,input:not([type=checkbox]){width:100%;margin:8px 0}
+input,select{padding:11px;background:#39304f;color:white;border-radius:10px;border:1px solid #ffffff45;font-size:16px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#c8904b;vertical-align:middle}
+label{display:block;margin:10px 0}small{display:block;color:#d5c7e5;line-height:1.5}
+#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#432c57;border-radius:12px;padding:12px;z-index:4}
+#notice:empty{display:none}
+.town{background:linear-gradient(#52356b,#be788a);padding:20px;border-radius:15px;font-size:32px;line-height:1.4;text-align:center}
+.light{background:#f8efe4;color:#352843;--gold:#f9ce83}.light #sky{opacity:.09}.light #msg{text-shadow:none}.light #status,.light #rows button,.light #cols button,.light section svg,.light strong svg{color:#70437b}.light button,.light dialog{color:#fff}.light .primary,.light #hint{color:#322041}.light #level{background:#412c59}
+.calm *{animation:none!important}
+@media(max-width:530px){strong{font-size:20px;gap:4px}strong svg{width:29px}header button{padding:9px;font-size:13px}header .line{gap:5px}#rows{left:-22px}nav button{font-size:13px}dialog{padding:15px}main{margin-top:1vh}#frame{margin-top:29px}.cards button{font-size:14px;padding:9px}}
+</style>
+<script>const L={}, langs=['العربية','English','Français','Español','中文','日本語']
+let data=JSON.parse(L.malikat2||'{"id":0,"g":{}}'),auth=JSON.parse(L.mlkAuth||'null'),room=null,mode='classic',idx=0,gameKey,g,a,n,sol,historyMoves=[],pinned=[],board=$('board'),modal=$('modal'),busy=false,dirty=false,serial=0
+const pad=x=>String(x).padStart(2,'0'),fmt=x=>pad(Math.floor(x/60))+':'+pad(x%60),day=()=>new Date(Date.now()+10800000).toISOString().slice(0,10)
+function init(){
+ data.lang??=data.en?1:0;data.points??=0;data.medals??={};data.lessons??={};data.rivals??=0;data.sound??=true;data.buzz??=true;data.games??=0;data.theme??=0;data.palette??=0
+ for(let [id,v] of Object.entries(data.g))if(v.best!=null&&levels[id])data.medals[id]=v.best
+}
+init()
+const dict={}
+function words(s){for(let row of s.trim().split('\n')){let [en,...l]=row.split('|');dict[en]=l}}
+words(`
+Menu|Menu|Menú|菜单|メニュー
+Puzzle|Grille|Puzle|谜题|パズル
+Play|Jouer|Jugar|开始|プレイ
+Beginner|Débutant|Principiante|入门|入門
+Easy|Facile|Fácil|简单|初級
+Medium|Moyen|Medio|中等|中級
+Hard|Difficile|Difícil|困难|上級
+Expert|Expert|Experto|专家|達人
+Daily|Du jour|Diario|每日挑战|デイリー
+Lessons|Leçons|Lecciones|教程|レッスン
+Practice|Entraînement|Práctica|练习|練習
+Duel|Duel|Duelo|对决|対戦
+Party|Fête|Fiesta|派对|パーティー
+Traitor|Traître|Traidor|内鬼|裏切り者
+Kingdom|Royaume|Reino|王国|王国
+Rivals|Adversaires|Rivales|对手|ライバル
+Rankings|Classement|Clasificación|排名|ランキング
+Statistics|Statistiques|Estadísticas|统计|統計
+Settings|Réglages|Ajustes|设置|設定
+Account|Compte|Cuenta|账户|アカウント
+Sudden death|Mort subite|Muerte súbita|突然死亡|一発勝負
+Undo|Annuler|Deshacer|撤销|戻す
+Restart|Rejouer|Reiniciar|重置|リセット
+Hint|Indice|Pista|提示|ヒント
+Clear ×|Effacer ×|Borrar ×|清除 ×|×を消す
+New puzzle|Autre grille|Nuevo puzle|新谜题|新しい盤面
+Next|Suite|Siguiente|下一关|次へ
+How to play|Règles|Reglas|玩法|遊び方
+One queen per row, column and color. Queens cannot touch, even diagonally.|Une reine par ligne, colonne et couleur. Aucun contact, même en diagonale.|Una reina por fila, columna y color. No pueden tocarse ni en diagonal.|每行、每列、每种颜色各放一个皇后，不能相邻，包括对角。|各行、列、色にクイーンを1つ。斜めも含め、隣接禁止。
+Tap once for ×, twice for a queen, three times to clear.|1 clic pour ×, 2 pour la reine, 3 pour effacer.|1 toque para ×, 2 para reina, 3 para borrar.|点一次标 ×，两次放皇后，三次清空。|1回で×、2回でクイーン、3回で消去。
+Language|Langue|Idioma|语言|言語
+Theme|Thème|Tema|主题|テーマ
+Automatic|Automatique|Automático|自动|自動
+Light|Clair|Claro|浅色|ライト
+Dark|Sombre|Oscuro|深色|ダーク
+Colors|Couleurs|Colores|颜色|配色
+Classic|Classique|Clásico|经典|標準
+Calm|Doux|Suave|柔和|淡色
+Contrast|Contraste|Contraste|高对比度|高コントラスト
+Patterns|Motifs|Patrones|图案|模様
+Sound|Son|Sonido|声音|効果音
+Vibration|Vibration|Vibración|振动|振動
+Solved|Résolus|Resueltos|已解|クリア
+Points|Points|Puntos|积分|得点
+Best|Record|Récord|最佳|ベスト
+Try again|Réessayer|Reintentar|重试|再挑戦
+Well played!|Bravo !|¡Muy bien!|太棒了！|お見事！
+Sign in|Connexion|Entrar|登录|ログイン
+Register|Inscription|Registro|注册|登録
+Name|Nom|Nombre|名字|名前
+Password|Mot de passe|Contraseña|密码|パスワード
+Create room|Créer une salle|Crear sala|创建房间|部屋を作る
+Join|Rejoindre|Unirse|加入|参加
+Room code|Code|Código|房间码|ルームコード
+Leave|Quitter|Salir|退出|退出
+Rounds|Manches|Rondas|轮次|ラウンド
+Difficulty|Difficulté|Dificultad|难度|難易度
+`)
+words(`Clear this board and reset the timer?|Effacer la grille et le temps ?|¿Borrar el tablero y reiniciar el tiempo?|清空并重置计时？|盤面と時間をリセットしますか？
+Complete the board on your own.|Terminez la grille sans aide.|Completa el tablero sin ayuda.|独立完成棋盘。|自力で完成させよう。
+Delay faster player by average gap, up to 90s|Décaler le plus rapide de 90 s maximum|Retrasar al más rápido hasta 90 s|较快者最多延迟90秒|速い人を最大90秒遅らせる
+Each new solve adds a tree or building.|Chaque grille ajoute un arbre ou un bâtiment.|Cada solución añade un árbol o edificio.|每解一题增加一棵树或建筑。|クリアするたびに木や建物が増えます。
+Exclude the color and corners around each queen.|Éliminez la couleur et les coins de chaque reine.|Descarta el color y las esquinas de cada reina.|排除同色及斜邻格。|同じ色と斜め隣のマスを除外。
+Find a column with just one open square.|Trouvez une colonne avec une seule case libre.|Busca una columna con una sola casilla libre.|找到只剩一格的列。|空きが1つの列を探そう。
+First to solve wins.|Le plus rapide gagne.|Gana quien termine primero.|先解出者胜。|先に解いた人が勝ち。
+Hint · |Indice · |Pista · |提示 · |ヒント · 
+Inspect|Examiner|Inspeccionar|调查|調査
+Last touch|Dernier contact|Último toque|最后操作|最後の操作
+Load saved progress|Charger la partie|Cargar progreso|加载进度|進行を読み込む
+My city|Ma ville|Mi ciudad|我的城市|私の街
+Place a queen in the only open square of the last row.|Placez la reine dans la dernière case libre en bas.|Coloca la reina en la única casilla libre de la última fila.|在最后一行唯一的空格放皇后。|最下段の空きにクイーンを置こう。
+Queens in red conflict|Conflit en rouge|Conflicto en rojo|红色皇后冲突|赤は配置エラー
+Role & vote|Rôle et vote|Rol y voto|角色与投票|役割と投票
+Save progress|Sauvegarder|Guardar progreso|保存进度|進行を保存
+Show the room on TV. Everyone races with the same code.|Affichez le code sur la TV pour inviter les joueurs.|Muestra el código en la televisión para jugar juntos.|电视展示房间码，手机加入。|テレビにコードを表示しスマホで参加。
+Sign out|Déconnexion|Salir|退出账户|ログアウト
+Tap a letter or number to mark a whole column or row. A wrong queen costs one heart in rated play.|Touchez une lettre ou un chiffre pour marquer la ligne. Une erreur coûte un cœur.|Toca una letra o número para marcar la línea. Un error cuesta un corazón.|点字母或数字标整列或行。放错扣一颗心。|文字や数字で列や行に×。ミスでハートが1つ減ります。
+Tap a square to inspect|Touchez une case|Toca una casilla|点击调查|調べるマスを選択
+Team player. Solve and identify the traitor.|Équipe. Trouvez le traître.|Equipo. Encuentra al traidor.|队员，找出内鬼。|仲間。裏切り者を探そう。
+Team wins|Victoire du groupe|Gana el equipo|团队胜利|チームの勝利
+Time up|Temps écoulé|Fin del tiempo|时间到|時間切れ
+Traitor wins|Le traître gagne|Gana el traidor|内鬼胜利|裏切り者の勝利
+Unrated · unlimited lives|Sans classement · vies illimitées|Sin puntos · vidas ilimitadas|不计分 · 无限生命|得点なし · ライフ無制限
+Vote|Voter|Votar|投票|投票
+Vote for the traitor|Démasquez le traître|Vota al traidor|投出内鬼|裏切り者に投票
+Waiting for others|En attente|Esperando al resto|等待其他人|ほかの人を待っています
+Waiting for players|En attente de joueurs|Esperando jugadores|等待玩家|参加者待ち
+Wrong square · −1 ♥|Erreur · −1 ♥|Error · −1 ♥|位置错误 · −1 ♥|ミス · −1 ♥
+You are the traitor. Delay the solve in secret.|Vous êtes le traître. Retardez la solution.|Eres el traidor. Retrasa la solución.|你是内鬼，秘密拖延时间。|あなたは裏切り者。密かに妨害しよう。
+3–8 players. The traitor sees the solution. Check who last touched a square twice per game. If time runs out, vote out the traitor within 45 seconds.|3 à 8 joueurs. Le traître voit la solution. Deux enquêtes par joueur. Vote final de 45 s.|3–8 jugadores. El traidor ve la solución. Dos inspecciones por persona y 45 s para votar.|3–8人。内鬼看到答案。每人调查两次，超时后45秒投票。|3〜8人。裏切り者は正解が見える。調査2回、時間切れ後45秒で投票。
+Use your ChatGPT site sign-in. Choose a public player name when registering. Rankings show your name and score.|Profil lié à ChatGPT. Nom et score visibles au classement.|Perfil vinculado a ChatGPT. El nombre y los puntos aparecen en el ranking.|绑定ChatGPT，排行榜显示名称和分数。|ChatGPTに連携。順位表に名前と得点を表示。
+`)
+const t=(ar,en)=>!data.lang?ar:dict[en]?.[data.lang-2]||en
+const diff=()=>[t('مبتدئ','Beginner'),t('سهل','Easy'),t('متوسط','Medium'),t('صعب','Hard'),t('خبير','Expert')]
+const esc=s=>String(s).replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const btn=(txt,run,cl='wide',disabled=false)=>'<button class="'+cl+'" onclick="'+run+'" '+(disabled?'disabled':'')+'>'+txt+'</button>'
+const check=(key,title)=>'<label><input type=checkbox '+(data[key]?'checked':'')+' onchange="data.'+key+'=this.checked;save();paint()"> '+title+'</label>'
+const select=(key,title,opts,val)=>'<label>'+title+'<select id="'+key+'">'+opts.map((s,i)=>'<option value="'+i+'" '+(val===i?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'
+function popup(title,html,action,fn){
+ modal.innerHTML='<div class="line"><h2>'+title+'</h2><button aria-label="Close" onclick="modal.close()">'+cross+'</button></div>'+html+'<p id="err" role="alert"></p>'+(action?'<button class="primary">'+action+'</button>':'')
+ if(action)modal.lastChild.onclick=()=>{modal.close();fn()}
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function notify(s){if(modal.open&&$('err'))$('err').textContent=s;else $('msg').textContent=s}
+function save(){L.malikat2=JSON.stringify(data);if(auth)dirty=true}
+let audio
+function sound(kind){
+ if(data.buzz&&kind!=='x')navigator.vibrate?.(kind==='win'?[40,60,60]:kind==='bad'?130:20)
+ if(!data.sound)return
+ try{audio??=new AudioContext();let o=audio.createOscillator(),v=audio.createGain(),u=audio.currentTime;o.type='sine';o.frequency.value={q:550,x:320,bad:135,win:880}[kind];o.connect(v);v.connect(audio.destination);v.gain.setValueAtTime(.05,u);v.gain.exponentialRampToValueAtTime(.0001,u+.18);o.start();o.stop(u+.2)}catch{}
+}
+$('lang').insertAdjacentHTML('beforebegin','<button id="menu"></button>')
+board.outerHTML='<div id="frame" dir="ltr"><div id="cols"></div><div id="rows"></div><div id="board"></div></div>'
+board=$('board')
+$('frame').insertAdjacentHTML('beforebegin','<div id="status"></div>')
+document.querySelector('nav').insertAdjacentHTML('afterend','<nav><button id="clear"></button><button id="new"></button></nav><div id="live"></div>')
+const ids=k=>levels.flatMap((v,i)=>v[1].length===k?[i]:[])
+const choose=k=>{let arr=ids(k).filter(i=>i!==data.id);let fresh=arr.filter(i=>data.medals[i]==null);return (fresh.length?fresh:arr)[Math.floor(Math.random()*(fresh.length||arr.length))]}
+const names=()=>[t('لغز اليوم','Daily'),t('تعلّم اللعبة','Lessons'),t('تمرين','Practice'),t('مبارزة','Duel'),t('حفلة','Party'),t('الخائن','Traitor'),t('مملكتك','Kingdom'),t('منافسو الحاسوب','Rivals'),t('المتصدرون','Rankings'),t('إحصاءاتي','Statistics'),t('الإعدادات','Settings'),t('الحساب','Account')]
+function menu(){
+ if(room)return roomView()
+ popup(t('الملكات','Malikat'),'<div class="line"><p>♛ '+data.points+' · '+Object.keys(data.medals).length+' / '+levels.length+'</p>'+btn(t('الألغاز','Puzzle'),'library()','')+'</div><div class="cards">'+names().map((s,i)=>btn('<i>'+['☀','✎','◇','⚔','✧','◈','♜','♞','♕','▥','⚙','◎'][i]+'</i>'+s,'action('+i+')','')).join('')+'</div>'+check('sudden',t('الموت المفاجئ','Sudden death')+' · ♥ × 1 · 2× '+t('النقاط','Points'))+diff().map((s,i)=>btn(s+' · '+(5+i)+'×'+(5+i),'start(choose('+(5+i)+'))')).join(''))
+}
+$('menu').onclick=menu
+function action(i){
+ let today=day(),d=Math.floor(Date.parse(today)/86400000)
+ ;[()=>start(d%levels.length,'daily',today),lessons,()=>library(true),()=>rooms('duel'),()=>rooms('party'),()=>rooms('traitor'),()=>city(),rivals,rank,stats,settings,account][i]()
+}
+function library(practice=false){
+ popup(practice?names()[2]:t('الألغاز','Puzzle'),(practice?'<p>'+t('تدريب بلا نقاط أو قلوب','Unrated · unlimited lives')+'</p>':'')+diff().map((s,j)=>'<p>'+s+' · '+(5+j)+' × '+(5+j)+'</p><div class="grid">'+ids(5+j).map((i,k)=>btn(pad(k+1)+(data.medals[i]!=null?' ✓':''),"start("+i+",'"+(practice?'practice':'classic')+"')",data.id===i?'primary2':data.medals[i]!=null?'done':'')).join('')+'</div>').join('')+btn(t('القائمة','Menu'),'menu()'))
+}
+function settings(){
+ popup(names()[10],select('language',t('اللغة','Language'),langs,data.lang)+select('theme',t('المظهر','Theme'),[t('داكن','Dark'),t('فاتح','Light'),t('تلقائي','Automatic')],data.theme)+select('palette',t('الألوان','Colors'),[t('عادية','Classic'),t('هادئة','Calm'),t('واضحة','Contrast')],data.palette)+check('patterns',t('نقوش','Patterns'))+check('sound',t('الصوت','Sound'))+check('buzz',t('الاهتزاز','Vibration'))+btn(t('القائمة','Menu'),'menu()'))
+ for(let key of ['language','theme','palette'])$(key).onchange=e=>{data[key==='language'?'lang':key]=+e.target.value;save();paint();settings()}
+}
+const rules=()=>t('ملكة واحدة في كل صف وعمود ولون. يمنع تلامس الملكات حتى عند الزوايا.','One queen per row, column and color. Queens cannot touch, even diagonally.')
+const taps=()=>t('اضغط مرة لوضع ×، ومرتين لوضع ملكة، وثلاثًا للمسح','Tap once for ×, twice for a queen, three times to clear.')
+$('help').onclick=()=>popup(t('طريقة اللعب','How to play'),'<p>'+rules()+'</p><p>'+taps()+'</p><p>'+t('اضغط حرف العمود أو رقم الصف لملئه بعلامات ×. وضع ملكة في خانة خاطئة يكلفك قلبًا في اللعب العادي.','Tap a letter or number to mark a whole column or row. A wrong queen costs one heart in rated play.')+'</p>'+btn(names()[10],'settings()'))
+$('lang').onclick=()=>{data.lang=data.lang?0:1;save();paint()}
+$('level').onclick=()=>room?roomView():library()
+const lessonText=()=>[t('أكمل الصف الأخير بوضع ملكة في الخانة المتاحة.','Place a queen in the only open square of the last row.'),t('ابحث عن العمود الذي بقيت فيه خانة واحدة.','Find a column with just one open square.'),t('استبعد لون كل ملكة والزوايا المجاورة.','Exclude the color and corners around each queen.'),t('أكمل اللوحة بنفسك.','Complete the board on your own.')]
+function lessons(){popup(names()[1],lessonText().map((s,i)=>btn((data.lessons[i]?'✓ ':'')+(i+1)+' · '+s,"start("+(45+i)+",'lesson',"+i+",true)")).join('')+btn(t('القائمة','Menu'),'menu()'))}
+const bots=['🐣 Pip','🐇 Dash','🦉 Luna','⚓ Reef','🦊 Ember','🐪 Dune','♞ Onyx','♛ Noor'],limits=[180,130,120,95,90,80,70,60]
+function rivals(){popup(names()[7],bots.map((s,i)=>btn(s+' · '+fmt(limits[i])+(i<data.rivals?' ✓':i>data.rivals?' 🔒':''),"start("+[49,51,3,10,20,28,37,56][i]+",'rival',"+i+",true)",'wide',i>data.rivals)).join('')+btn(t('القائمة','Menu'),'menu()'))}
+function city(name=auth?.name||t('مدينتي','My city'),wins=Object.keys(data.medals).length){
+ popup(names()[6],'<h3>'+esc(name)+' · '+wins+'</h3><div class="town">'+Array.from({length:wins},(_,i)=>['🌴','🏠','⛲','🏡','🌳','🕌','🏰'][i%7]).join(' ')+' 🌱</div><p>'+t('كل لغز جديد تحله يضيف مبنى أو شجرة.','Each new solve adds a tree or building.')+'</p>'+btn(names()[8],'rank()')+btn(t('القائمة','Menu'),'menu()'))
+}
+function stats(){
+ popup(names()[9],'<p>'+t('النقاط','Points')+' '+data.points+' · '+t('المكتمل','Solved')+' '+Object.keys(data.medals).length+'</p>'+diff().map((s,i)=>{let times=ids(i+5).map(j=>data.medals[j]).filter(v=>v!=null);return '<p>'+s+' · '+times.length+'/'+ids(i+5).length+' · '+t('الأفضل','Best')+' '+(times.length?fmt(Math.min(...times)):'—')+'</p>'}).join('')+'<p>'+names()[0]+' · '+Object.keys(data.g).filter(k=>k.startsWith('daily')&&data.g[k].win).length+'</p><p>'+names()[7]+' · '+data.rivals+'/8</p>'+btn(t('القائمة','Menu'),'menu()'))
+}
+const clash=(i,j)=>i!==j&&(a[i]===a[j]||i%n===j%n||Math.floor(i/n)===Math.floor(j/n)||Math.abs(i%n-j%n)===1&&Math.abs(Math.floor(i/n)-Math.floor(j/n))===1)
+function start(id,m='classic',v=0,fresh=false){
+ modal.close();mode=m;idx=v;[a,sol]=levels[id];n=sol.length;gameKey=m==='classic'?id:m+v+'-'+id
+ historyMoves=[];pinned=[];let old=data.g[gameKey]
+ g=!fresh&&old?old:{b:a.map(()=>0),sec:0,best:old?.best}
+ g.id=id
+ if(!room){
+ data.id=id;data.resume=[id,m,v];data.g[gameKey]=g
+ }
+ if(m==='classic'&&!g.b.some(Boolean)&&!g.win&&!g.lost){g.sudden=!!data.sudden;g.lives=g.sudden?1:3}
+ g.lives??=(m==='classic'&&g.sudden?1:['classic','daily','rival'].includes(m)?3:0)
+ if(m==='lesson'){
+ pinned=sol.slice(0,[4,3,2,0][v])
+ if(fresh||!old){pinned.forEach(i=>g.b[i]=2);a.forEach((_,i)=>{if(!g.b[i]&&v<2&&pinned.some(j=>clash(i,j)))g.b[i]=1})}
+ }
+ board.style.gridTemplateColumns='repeat('+n+',1fr)';board.replaceChildren()
+ for(let k of ['rows','cols'])$(k).innerHTML=sol.map((_,i)=>btn(k==='rows'?i+1:String.fromCharCode(65+i),'lineMark('+i+','+(k==='rows')+')','')).join('')
+ a.forEach((v,i)=>{
+ let b=document.createElement('button')
+ for(let [side,j,ok] of [['Left',i-1,i%n],['Right',i+1,i%n<n-1],['Top',i-n,i>=n],['Bottom',i+n,i<a.length-n]])if(ok)b.style['border'+side]=a[j]===v?'1px solid #211b3328':'2px solid #211b33'
+ b.onclick=()=>move(i,(g.b[i]+1)%3)
+ b.oncontextmenu=e=>{e.preventDefault();move(i,g.b[i]===2?0:2)}
+ board.append(b)})
+ paint();save()
+}
+function paint(note){
+ document.documentElement.dir=data.lang?'ltr':'rtl';document.documentElement.lang=['ar','en','fr','es','zh','ja'][data.lang]
+ document.body.className=(data.theme===1||data.theme===2&&matchMedia('(prefers-color-scheme:light)').matches?'light ':'')+(data.palette===1?'calm':'')
+ $('brand').innerHTML=crown+t('الملكات','Malikat')
+ $('lang').textContent=data.lang?'عربي':'EN';$('menu').textContent='☰ '+t('القائمة','Menu')
+ $('help').innerHTML=icon('<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2M12 17h.01"/>')
+ $('help').ariaLabel=t('طريقة اللعب','How to play')
+ $('level').textContent=(room?room.code:diff()[n-5]+' '+pad(ids(n).indexOf(g.id)+1))+' ⌄'
+ $('undo').textContent='↶ '+t('تراجع','Undo')
+ $('reset').textContent=room?t('خروج','Leave'):t('إعادة','Restart')
+ $('hint').textContent=g.win?t('التالي','Next'):g.lost?t('حاول مجددًا','Try again'):t('تلميح','Hint')
+ $('clear').textContent=t('مسح ×','Clear ×');$('new').textContent=room?t('الغرفة','Room code'):t('لغز جديد','New puzzle')
+ $('undo').disabled=!historyMoves.length||g.win||g.lost||shared()
+ $('clear').disabled=!g.b.includes(1)||g.win||g.lost||shared()
+ $('hint').disabled=!!room||mode==='rival'&&!g.win&&!g.lost
+ let palette=[['c4a6fa','ffac9e','8bdecb','ffda83','90c5fa','f4a8d4','badd8b','fbb886','ced4e1'],['cbc2df','dfb8a9','adcfc7','e4d1a9','afc4df','dec0d2','c0d2ac','dfc1a6','cccbd5'],['b38bff','ff7669','56dfbb','ffe045','68b5ff','fc8ec8','9de658','ff9c46','eeeef7']][data.palette]
+ let q=g.b.flatMap((v,i)=>v===2?[i]:[]),bad=false
+ g.b.forEach((v,i)=>{
+ let b=board.children[i],conf=v===2&&q.some(j=>clash(i,j))
+ bad||=conf;b.classList.toggle('bad',conf);b.style.background='#'+palette[a[i]]
+ b.dataset.pattern=data.patterns||data.palette===2?'●◆▲■✚◉★☰▧'[a[i]]:''
+ b.style.outline=shared()&&room.role&&sol.includes(i)?'3px dashed #48204d':'';b.style.outlineOffset='-6px';b.ariaLabel=String.fromCharCode(65+i%n)+(1+Math.floor(i/n))+' · '+(a[i]+1)+' '+['','×','♛'][v]
+ if(b.dataset.v!=v){b.innerHTML=['',cross,crown][v];b.dataset.v=v}
+ b.disabled=pinned.includes(i)
+ })
+ $('count').innerHTML=crown+q.length+' / '+n
+ $('time').innerHTML=clock+fmt(g.sec)
+ $('status').textContent=room?roomLabel():mode==='lesson'?lessonText()[idx]:mode==='practice'?names()[2]:mode==='rival'?bots[idx]+' · '+fmt(Math.max(0,limits[idx]-g.sec))+' · '+'♥'.repeat(g.lives):(mode==='daily'?names()[0]+' · '+idx:g.sudden?'2×':data.points+' ♛')+'   '+'♥ '.repeat(g.lives||0)
+ $('msg').textContent=note||(g.win?t('أحسنت!','Well played!'):g.lost?t('حاول مجددًا','Try again'):bad?t('الملكات الحمراء متعارضة','Queens in red conflict'):taps())
+}
+function can(){return !g.win&&!g.lost&&(!room||room.phase==='play'&&remaining()<=0&&!sending&&!room.people[room.me].done&&!(room.mode==='party'&&!room.me))}
+function lineMark(i,row){
+ if(!can()||shared())return
+ let cells=a.flatMap((_,j)=>(row?Math.floor(j/n):j%n)===i&&g.b[j]!==2?[j]:[])
+ edit(()=>{let v=cells.every(j=>g.b[j])?0:1;cells.forEach(j=>g.b[j]=v)})
+}
+function edit(fn){historyMoves.push(g.b.slice());fn();paint();save()}
+function move(i,v,hint=false){
+ if(!can()||pinned.includes(i))return
+ if(shared()&&inspectNext){inspectNext=false;return sendMove({i},'inspect')}
+ if(shared())return sendMove({i,v})
+ let wrong=v===2&&!sol.includes(i)&&g.lives>0&&!room
+ sound(wrong?'bad':v===2?'q':'x')
+ if(wrong){g.lives--;g.b[i]=1;save();if(!g.lives)return lose();return paint(t('خانة خاطئة، خسرت قلبًا','Wrong square · −1 ♥'))}
+ edit(()=>g.b[i]=v)
+ if(hint)g.hints=(g.hints||0)+1
+ if(room){if(v===2||historyMoves.at(-1)[i]===2)return sendMove({b:g.b});return}
+ if(sol.every(i=>g.b[i]===2)&&g.b.filter(v=>v===2).length===n)win()
+ else if(hint)paint(t('تلميح في الخانة ','Hint · ')+String.fromCharCode(65+i%n)+(1+Math.floor(i/n)))
+ save()
+}
+function restart(){start(g.id,mode,idx,true)}
+function lose(){g.lost=true;save();paint();popup(t('انتهت المحاولة','Try again'),'<p>'+fmt(g.sec)+'</p>',t('حاول مجددًا','Try again'),restart)}
+function win(){
+ g.win=true;g.best=Math.min(g.best??Infinity,g.sec);sound('win')
+ let points=0
+ if(mode==='lesson')data.lessons[idx]=true
+ if(mode==='rival'&&idx===data.rivals){data.rivals++;points=100}
+ if(mode==='classic'||mode==='daily'){
+ let id=mode==='daily'?gameKey:g.id
+ data.rewards??={}
+ let earned=Math.max(5,n*20-(g.hints||0)*15)*(g.sudden||mode==='daily'?2:1)
+ points=Math.max(0,earned-(data.rewards[id]||0));data.rewards[id]=(data.rewards[id]||0)+points
+ if(mode==='classic')data.medals[id]=g.best
+ }
+ data.points+=points;save();paint()
+ popup(t('أحسنت!','Well played!'),'<p>'+fmt(g.sec)+' · '+t('أفضل وقت','Best')+' '+fmt(g.best)+(points?' · +'+points+' ♛':'')+'</p>',t('التالي','Next'),next)
+}
+function next(){
+ if(mode==='rival')return rivals()
+ if(mode==='lesson')return idx<3?start(46+idx,'lesson',idx+1,true):lessons()
+ if(mode==='daily')return menu()
+ start(choose(n),mode,0,true)
+}
+$('undo').onclick=()=>{if(can()&&historyMoves.length){g.b=historyMoves.pop();paint();save();if(room)sendMove({b:g.b})}}
+$('clear').onclick=()=>{if(can())edit(()=>g.b=g.b.map(v=>v===1?0:v))}
+$('hint').onclick=()=>{
+ if(g.win)return next()
+ if(g.lost)return restart()
+ let j=g.b.findIndex((v,i)=>v===2&&!sol.includes(i))
+ move(j>=0?j:sol.find(i=>g.b[i]!==2),j>=0?1:2,true)
+}
+$('reset').onclick=()=>room?leave():popup(t('إعادة اللغز؟','Restart')+' · '+fmt(g.sec),'<p>'+t('سيتم مسح اللوحة وتصفير المؤقت.','Clear this board and reset the timer?')+'</p>',t('إعادة','Restart'),restart)
+$('new').onclick=()=>room?roomView():['classic','practice'].includes(mode)?start(choose(n),mode):menu()
+async function api(){throw Error(t('المعاينة المحلية فقط','Offline preview · server required'))}
+async function sync(){
+ if(!auth||busy||!dirty)return
+ busy=true;dirty=false
+ try{let res=await api('sync',{...auth,state:data});auth.revision=res.revision;L.mlkAuth=JSON.stringify(auth)}
+ catch(e){notify(e.message);dirty=true}finally{busy=false}
+}
+function resume(){start(...(data.resume||[data.id]))}
+function account(){
+ popup(names()[11],auth?'<p>'+esc(auth.name)+'</p>'+btn(t('رفع التقدم','Save progress'),'sync()')+btn(t('استرجاع من الحساب','Load saved progress'),"connect('load')")+btn(t('خروج','Sign out'),"connect('logout')"):'<p>'+t('يرتبط الملف بحسابك في ChatGPT. اختر اسمًا عند التسجيل فقط. يظهر اسمك ونقاطك في الترتيب.','Use your ChatGPT site sign-in. Choose a public player name when registering. Rankings show your name and score.')+'</p><input id="user" placeholder="'+t('الاسم','Name')+'" maxlength="20">'+btn(t('تسجيل الدخول','Sign in'),"connect('login')")+btn(t('حساب جديد','Register'),"connect('register')"))
+}
+async function connect(op){
+ try{
+ if(busy)return notify('…')
+ if(op==='logout'){await sync();if(dirty)return;await api(op,auth);auth=null;delete L.mlkAuth;data=JSON.parse(L.guest||'{"id":0,"g":{}}')}
+ else{
+ let res=await api(op,auth||{name:$('user').value})
+ if(!auth){L.guest=JSON.stringify(data);auth={name:res.name}}
+ auth.revision=res.revision;L.mlkAuth=JSON.stringify(auth)
+ if(res.state.g)data=res.state
+ }
+ init();resume();await sync();menu()
+ }catch(e){notify(e.message)}
+}
+let leaders=[]
+async function rank(){
+ popup(names()[8],'<p>…</p>')
+ try{leaders=await api('rank');popup(names()[8],leaders.map((p,i)=>btn((i+1)+' · '+esc(p.name)+' · '+p.score+' ♛ · ♜ '+p.wins,'visit('+i+')')).join('')||btn(names()[11],'account()'))}catch(e){notify(e.message)}
+}
+function visit(i){city(leaders[i].name,leaders[i].wins)}
+let inspectNext=false,sending=false,offset=0,roomKey='preview'
+
+const shared=()=>room?.mode==='traitor',remaining=()=>Math.ceil((room.start-Date.now()-offset)/1000)+room.people[room.me].delay
+const roomName=m=>names()[{duel:3,party:4,traitor:5}[m]]
+function rooms(m){
+ popup(roomName(m),'<p>'+({duel:t('الأسرع في حل اللوحة يفوز.','First to solve wins.'),party:t('اعرض الغرفة على التلفاز. يتسابق الجميع بالرمز نفسه.','Show the room on TV. Everyone races with the same code.'),traitor:t('٣–٨ لاعبين. للخائن خريطة الحل. لكل لاعب فرصتان لكشف آخر من لمس خانة. إذا انتهى الوقت صوّتوا خلال ٤٥ ثانية لكشف الخائن.','3–8 players. The traitor sees the solution. Check who last touched a square twice per game. If time runs out, vote out the traitor within 45 seconds.')}[m])+'</p><input id="nickname" maxlength="16" placeholder="'+t('الاسم','Name')+'" value="'+esc(auth?.name||'')+'"><input id="code" placeholder="'+t('رمز الغرفة','Room code')+'" maxlength="6">'+btn(t('انضم','Join'),"enter('join','"+m+"')")+select('size',t('الصعوبة','Difficulty'),diff(),m==='party'?1:2)+(m==='party'?select('rounds',t('الجولات','Rounds'),[1,3,5,10],2):m==='duel'?check('handicap',t('تأخير الأسرع حسب متوسط الوقت حتى ٩٠ ثانية','Delay faster player by average gap, up to 90s')):'')+btn(t('إنشاء غرفة','Create room'),"enter('create','"+m+"')",'primary'))
+}
+async function enter(op,m){
+ let times=Object.values(data.medals)
+ try{
+ let r=await api(op,{mode:m,key:roomKey,code:$('code').value.trim(),name:$('nickname').value||'Guest',size:+$('size').value+5,rounds:[1,3,5,10][+$('rounds')?.value],handicap:data.handicap,avg:times.length?Math.round(times.reduce((a,b)=>a+b)/times.length):0})
+ accept(r)
+ }catch(e){notify(e.message)}
+}
+function roomLabel(){let wait=remaining();return roomName(room.mode)+' · '+(wait>0?'⏳ '+wait:fmt(Math.max(0,Math.ceil((room.end-Date.now()-offset)/1000))))+' · '+room.round+'/'+room.rounds}
+function roster(){
+ return room.people.map((p,i)=>({...p,i})).filter(p=>p.i||room.mode!=='party').sort((a,b)=>b.score-a.score).map(({i,...p})=>'<div class="line"><p>'+esc(p.name)+(i===room.me?' ◉':'')+'</p><b>'+(shared()?p.votes+' ⚑':(p.done?'✓ ': '')+p.progress+'/'+room.size+' · '+p.score+' ♛')+'</b>'+(shared()&&i!==room.me&&room.phase==='vote'&&!room.voted?btn(t('تصويت','Vote'),'sendMove({target:'+i+'},"vote")'.replaceAll('"',"'"),''):'')+'</div>').join('')
+}
+function roomView(){
+ let r=room
+ let text=r.phase==='vote'?t('صوّت لكشف الخائن','Vote for the traitor'):r.phase==='wait'?t('بانتظار اللاعبين','Waiting for players'):r.phase==='play'?(shared()?r.role?t('أنت الخائن. عطّل الحل دون أن تُكتشف.','You are the traitor. Delay the solve in secret.'):t('أنت مع الفريق. أكمل اللوحة واكشف الخائن.','Team player. Solve and identify the traitor.'):roomLabel()):r.result==='win'?'♛ '+esc(r.people[r.winner].name):r.result==='timeout'?t('انتهى الوقت','Time up'):(r.result==='team'?t('فاز الفريق','Team wins'):t('فاز الخائن','Traitor wins'))+' · '+names()[5]+' '+esc(r.people[r.spy].name)
+ popup(roomName(r.mode)+' · '+r.code,'<p>'+text+'</p><div id="roster">'+roster()+'</div>'+(!r.me&&['wait','between'].includes(r.phase)?btn(t('ابدأ','Play'),"sendMove({},'start')",'primary'):'')+(r.phase==='play'&&(r.mode!=='party'||r.me)?btn(t('العودة للوحة','Play'),'modal.close()'):'')+btn(t('مغادرة','Leave'),'leave()'))
+}
+function accept(r){
+ let prev=room;room=r;offset=r.now-Date.now()
+ if(r.phase==='play'){
+ if(prev?.round!==r.round||mode!=='room'){start(r.id,'room',0,true);if(shared())roomView()}
+ if(shared())g.b=r.board
+ if(r.mode==='party'&&!r.me&&!modal.open)roomView()
+ paint(inspectNext?t('اختر خانة لفحصها','Tap a square to inspect'):r.people[r.me].done?t('بانتظار الآخرين','Waiting for others'):null)
+ if(r.answer!=null)popup(t('آخر من لمس الخانة','Last touch'),'<p>'+esc(r.answer)+'</p>')
+ $('live').innerHTML=shared()?btn('⌕ '+t('فحص','Inspect')+' · '+r.checks,'inspectNext=!inspectNext;modal.close();paint()','wide',!r.checks)+btn(t('الدور والتصويت','Role & vote'),'roomView()'):roster()
+ }
+ if(prev?.phase!==r.phase&&r.phase!=='play')roomView()
+ else if($('roster'))$('roster').innerHTML=roster()
+}
+async function sendMove(args,op='move'){
+ if(!room||sending)return
+ sending=true;let code=room.code
+ try{let r=await api(op,{key:roomKey,code,...args});if(room?.code===code)accept(r)}
+ catch(e){if(e.message==='Retry'&&room?.code===code)setTimeout(()=>sendMove(args,op),150);else notify(e.message)}finally{sending=false}
+}
+function leave(){inspectNext=false;room=null;$('live').innerHTML='';resume();menu()}
+modal.addEventListener('close',()=>{if(room&&room.phase!=='play')leave()})
+setInterval(async()=>{
+ if(room){
+ if(!sending){let code=room.code;try{let r=await api('poll',{code,key:roomKey});if(!sending&&room?.code===code&&r.now>=room.now)accept(r)}catch(e){notify(e.message)}}
+ return
+ }
+ if(!document.hidden&&!modal.open&&!g.win&&!g.lost&&(mode==='rival'||g.b.some(Boolean))){
+ g.sec++;$('time').innerHTML=clock+fmt(g.sec)
+ if(mode==='rival'){if(g.sec>=limits[idx])lose();else paint()}
+ L.malikat2=JSON.stringify(data)
+ }
+},1500-500)
+setInterval(sync,3500)
+async function boot(){
+ if(auth){
+ try{
+ let latest=await api('load',auth)
+ if(latest.name!==auth.name){throw Error()}if(latest.revision>auth.revision&&latest.state.g){data=latest.state;auth.revision=latest.revision;L.mlkAuth=JSON.stringify(auth);init()}
+ }catch{auth=null;delete L.mlkAuth;data=JSON.parse(L.guest||'{"id":0,"g":{}}');init()}
+ }
+ resume()
+}
+boot()
+</script></html>
