@@ -1,0 +1,30 @@
+name: Import design kit
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify the private staging archive and add the design files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test ! -e design-kit
+          asset=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft) | .assets[] | select(.name=="Malikat-Design-Studio.zip") | .id' | head -1)
+          test -n "$asset"
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset" -H "Accept: application/octet-stream" > "$RUNNER_TEMP/studio.zip"
+          echo "51563b442f5cb0b65f2f42847f89588705d913c655f2183daff3ebfe423f69bc  $RUNNER_TEMP/studio.zip" | sha256sum -c -
+          unzip -qo "$RUNNER_TEMP/studio.zip" 'design-kit/*' README.md
+          git add -f -- design-kit README.md
+          git rm .github/workflows/import.yml
+          tree=$(git write-tree)
+          test "$(git rev-parse "$tree:design-kit")" = "4f98c743a7ec67e071b433916615f9b966d1751c"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Import Moon Gardens with bilingual party, traitor, and race screens"
+          git push origin HEAD:main
